@@ -9,8 +9,8 @@
    - ergänzt bei Bedarf das Lösungsheft (`loesungsheft/loes_content.py`),
    - baut und testet die HTML-Datei,
    - erhöht die Version in `VERSION`, schreibt den Eintrag im `CHANGELOG.md`,
-   - lädt alles hoch und setzt das Versions-Tag (z. B. `v1.1.0`).
-4. GitHub baut daraus automatisch die exe (ca. 5–10 Minuten) und veröffentlicht sie unter **Releases**.
+   - lädt alles hoch.
+4. Sobald sich `VERSION` ändert, baut GitHub daraus automatisch die exe (ca. 5–10 Minuten) und veröffentlicht sie unter **Releases**.
    Fortschritt: Reiter **Actions** im Repo.
 
 ## Versionsnummern
@@ -32,7 +32,7 @@ werkzeug/bauen.py         baut dist/TKS_Nachschlagewerk.html aus den Quellen
 werkzeug/build.py         Textanalyse: Kapitel, Abschnitte, Titel, Suchindex
 werkzeug/template.html    Oberfläche (Suche, Anzeige)
 app/                      Windows-App (Fenster mit WebView2) + Icon
-.github/workflows/        automatischer Bau der exe und Veröffentlichung bei jedem Tag v*
+.github/workflows/        automatischer Bau der exe und Veröffentlichung, sobald VERSION geändert wird
 VERSION                   aktuelle Versionsnummer
 CHANGELOG.md              Änderungen pro Version (erscheint im Release-Text)
 ```
@@ -69,7 +69,9 @@ Neue Version veröffentlichen:
 
 ```bash
 echo 1.1.0 > VERSION                  # und Abschnitt "## 1.1.0 – Datum" im CHANGELOG.md
-git commit -am "Version 1.1.0" && git tag v1.1.0 && git push && git push --tags
+git commit -am "Version 1.1.0" && git push
 ```
+
+GitHub erstellt dann selbst das Tag `v1.1.0` und das Release. Ohne Änderung an `VERSION` wird nichts veröffentlicht (Korrekturen können so gesammelt werden).
 
 Die exe wird nur auf GitHub (Windows-Runner) gebaut. Lokal starten ohne exe: `python app/nachschlagewerk_app.py` (nach `pip install pywebview` und einem Build in `dist/`).
