@@ -1,0 +1,149 @@
+{
+  "titel": "TKS Nachschlagewerk",
+  "fach": "Technische Kommunikationssysteme",
+  "dateiname": "TKS_Nachschlagewerk",
+  "repo": "https://github.com/StevenMatzinger93/tks-nachschlagewerk",
+  "inhaltsverzeichnis_bis_seite": 14,
+  "dokumente": [
+    {
+      "datei": "00_Lehrheft_TKS.pdf",
+      "name": "Lehrheft Technische Kommunikationssysteme",
+      "kuerzel": "LH",
+      "art": "lh"
+    },
+    {
+      "datei": "01_Loesungsheft_TKS.pdf",
+      "name": "Lösungsheft – alle Lehrheft- und Wiederholungsfragen (ergänzt)",
+      "kuerzel": "LÖS",
+      "art": "loes"
+    },
+    {
+      "datei": "L05_Wiederholungsfragen_L01-04.pdf",
+      "name": "Wiederholungsfragen Lektion 1–4 (L05)",
+      "kuerzel": "WF1-4",
+      "art": "wf"
+    },
+    {
+      "datei": "L09_Wiederholungsfragen_L05-08.pdf",
+      "name": "Wiederholungsfragen Lektion 5–8 (L09)",
+      "kuerzel": "WF5-8",
+      "art": "wf"
+    },
+    {
+      "datei": "L10_Aufgaben.pdf",
+      "name": "Aufgaben L10 – Flanken, CASE (ST)",
+      "kuerzel": "A-L10",
+      "art": "auf"
+    },
+    {
+      "datei": "L13_Wiederholungsfragen_L09-12.pdf",
+      "name": "Wiederholungsfragen Lektion 9–12 (L13)",
+      "kuerzel": "WF9-12",
+      "art": "wf"
+    },
+    {
+      "datei": "L13_Wiederholungsfragen_L09-12a.pdf",
+      "name": "Wiederholungsfragen Lektion 9–12, Variante a (L13)",
+      "kuerzel": "WF9-12a",
+      "art": "wf"
+    },
+    {
+      "datei": "L16_Aufgaben.pdf",
+      "name": "Aufgaben L16 – Loop, Taskzeit (ST)",
+      "kuerzel": "A-L16",
+      "art": "auf"
+    },
+    {
+      "datei": "L17_Wiederholungsfragen_L13-16.pdf",
+      "name": "Wiederholungsfragen Lektion 13–16 (L17)",
+      "kuerzel": "WF13-16",
+      "art": "wf"
+    },
+    {
+      "datei": "L18_Aufgaben.pdf",
+      "name": "Aufgaben L18 – MAC/IP-Adresse",
+      "kuerzel": "A-L18",
+      "art": "auf"
+    },
+    {
+      "datei": "L21_Netzwerkanalyse_Wireshark.pdf",
+      "name": "Netzwerkanalyse mit Wireshark (Kap. 5.7, L21)",
+      "kuerzel": "WS",
+      "art": "ws",
+      "kapitel": "5"
+    },
+    {
+      "datei": "L21_Wiederholungsfragen_L17-20.pdf",
+      "name": "Wiederholungsfragen Lektion 17–20 (L21)",
+      "kuerzel": "WF17-20",
+      "art": "wf"
+    },
+    {
+      "datei": "L25_Wiederholungsfragen_L21-24.pdf",
+      "name": "Wiederholungsfragen Lektion 21–24 (L25)",
+      "kuerzel": "WF21-24",
+      "art": "wf"
+    },
+    {
+      "datei": "L29_Wiederholungsfragen_L25-28.pdf",
+      "name": "Wiederholungsfragen Lektion 25–28 (L29)",
+      "kuerzel": "WF25-28",
+      "art": "wf"
+    },
+    {
+      "datei": "L33_Wiederholungsfragen_L29-32.pdf",
+      "name": "Wiederholungsfragen Lektion 29–32 (L33)",
+      "kuerzel": "WF29-32",
+      "art": "wf"
+    },
+    {
+      "datei": "L33_Aufgaben.pdf",
+      "name": "Aufgaben L33 – PROFIdrive Applikationsklassen",
+      "kuerzel": "A-L33",
+      "art": "auf"
+    },
+    {
+      "datei": "L37_Wiederholungsfragen_L33-36.pdf",
+      "name": "Wiederholungsfragen Lektion 33–36 (L37)",
+      "kuerzel": "WF33-36",
+      "art": "wf"
+    },
+    {
+      "datei": "L41_Wiederholungsfragen_L37-40.pdf",
+      "name": "Wiederholungsfragen Lektion 37–40 (L41)",
+      "kuerzel": "WF37-40",
+      "art": "wf"
+    },
+    {
+      "datei": "L42_Code_OpenTCPcom.pdf",
+      "name": "Code openTCPcom – offene TCP-Kommunikation (L42)",
+      "kuerzel": "CODE-L42",
+      "art": "code",
+      "kapitel": "10"
+    },
+    {
+      "datei": "L45_Wiederholungsfragen_L41-44.pdf",
+      "name": "Wiederholungsfragen Lektion 41–44 (L45)",
+      "kuerzel": "WF41-44",
+      "art": "wf"
+    },
+    {
+      "datei": "L49_Wiederholungsfragen_L45-48.pdf",
+      "name": "Wiederholungsfragen Lektion 45–48 (L49)",
+      "kuerzel": "WF45-48",
+      "art": "wf"
+    },
+    {
+      "datei": "L53_Wiederholungsfragen_L49-52.pdf",
+      "name": "Wiederholungsfragen Lektion 49–52 (L53)",
+      "kuerzel": "WF49-52",
+      "art": "wf"
+    },
+    {
+      "datei": "L57_Wiederholungsfragen_L53-56a.pdf",
+      "name": "Wiederholungsfragen Lektion 53–56, nur Fragen (L57)",
+      "kuerzel": "WF53-56",
+      "art": "wf"
+    }
+  ]
+}
