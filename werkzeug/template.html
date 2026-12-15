@@ -75,6 +75,8 @@ mark{background:#ffe066;padding:0 1px;border-radius:2px}
 .flash{animation:fl 1.2s}
 @keyframes fl{0%{box-shadow:0 0 0 6px #fb923c}100%{box-shadow:0 1px 4px rgba(0,0,0,.25)}}
 .empty{color:var(--mut);font-size:13px;margin:10px 0}
+.fz{font-size:12.5px;background:#fff7d6;border:1px solid #e6c200;border-radius:6px;padding:4px 8px;margin:4px 0}
+.ocr{font-size:10.5px;font-weight:600;color:#6d28d9;border:1px solid #6d28d9;border-radius:3px;padding:0 3px}
 </style>
 </head>
 <body>
@@ -97,7 +99,7 @@ mark{background:#ffe066;padding:0 1px;border-radius:2px}
       <label><input type="radio" name="sc" value="p" checked> gleiche Seite</label>
       <label><input type="radio" name="sc" value="s"> gleicher Abschnitt</label></div>
     <div class="row"><label><input type="checkbox" id="ww"> ganzes Wort</label><label><input type="checkbox" id="to"> nur Titel</label></div>
-    <div class="hint">Mehrere Wörter = alle müssen vorkommen · "genaue Wortfolge" · -Begriff schliesst aus · Wortteile werden gefunden · Enter / Shift+Enter = nächster / vorheriger Treffer · Ctrl+F oder / = Suchfeld</div>
+    <div class="hint">Mehrere Wörter = alle müssen vorkommen · "genaue Wortfolge" · -Begriff schliesst aus · Wortteile werden gefunden · Tippfehler werden toleriert · Text in Bildern wird mitgesucht · Enter / Shift+Enter = nächster / vorheriger Treffer · Ctrl+F oder / = Suchfeld</div>
   </div>
   <details class="src" id="srcd"><summary>Quellen <span id="srcinfo"></span></summary>
     <div class="btns"><button id="sall">Alle</button><button id="slh">Nur Lehrheft</button></div>
@@ -178,13 +180,31 @@ function gotoPage(g,yu,flash){const p=pages[g];const top=p.el.offsetTop+(yu!=nul
 const ptToU=(pt)=>pt/0.5953; // A4 width 595.3pt -> 1000 units
 // ---------- search
 let HITS=[], HI=-1, byPage={}, activeDocs=new Set(docs.map((d,i)=>i)), chFilter=null, lastQ=null;
+// ---------- Tippfehler-Toleranz: findet ein Begriff gar nichts, wird nach ähnlich geschriebenen Wörtern gesucht
+let FZ=[],VOC=null;const FZC=new Map();
+function vocab(){if(VOC)return VOC;VOC=new Map();const add=f=>{const m=f.match(/[a-z0-9]+(?:-[a-z0-9]+)*/g);if(!m)return;for(const w of m){if(w.length<4)continue;const k=w.replace(/-/g,'');let e=VOC.get(k);if(!e){e={n:0,s:new Set()};VOC.set(k,e)}e.n++;e.s.add(w);if(w.indexOf('-')>0)for(const part of w.split('-'))if(part.length>=4){let e2=VOC.get(part);if(!e2){e2={n:0,s:new Set()};VOC.set(part,e2)}e2.n++;e2.s.add(part)}}};
+  blocks.forEach(b=>add(b.f));titles.forEach(t=>add(t.f));return VOC}
+function dld(a,b,max){const la=a.length,lb=b.length;if(Math.abs(la-lb)>max)return max+1;let p2=null,p1=new Array(lb+1),c;for(let j=0;j<=lb;j++)p1[j]=j;
+  for(let i=1;i<=la;i++){c=[i];let mn=i;for(let j=1;j<=lb;j++){const cost=a[i-1]===b[j-1]?0:1;let v=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+cost);if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);c[j]=v;if(v<mn)mn=v}if(mn>max)return max+1;p2=p1;p1=c}return p1[lb]}
+function fuzz(t){if(t.length<4||/\s/.test(t))return t;let r=FZC.get(t);if(r===undefined){r=null;
+    const ex=a=>blocks.some(b=>b.f.indexOf(a)>=0)||titles.some(x=>x.f.indexOf(a)>=0);
+    if(!ex(t)){const key=t.replace(/-/g,''),max=key.length<8?1:2,L=key.length;
+      const cut=(sf,n)=>{let o='',c=0;for(const ch of sf){if(c>=n)break;o+=ch;if(ch!=='-')c++}return o.replace(/-$/,'')};
+      let bw=max+1,cw=[],bp=max+1,cp=[];   // ganze Wörter / Wortanfänge
+      for(const [k,e] of vocab()){if(k[0]!==key[0])continue;const d=dld(key,k,max);
+        if(d<=max){if(d<bw){bw=d;cw=[]}if(d===bw)cw.push({n:e.n,a:[...e.s]});continue}
+        if(k.length>L+1)for(const n of [L,L+1,L-1]){const dd=dld(key,k.slice(0,n),max);if(dd<=max){if(dd<bp){bp=dd;cp=[]}if(dd===bp)cp.push({n:e.n,a:[...e.s].map(sf=>cut(sf,n))})}}}
+      const pick=c=>{c.sort((x,y)=>y.n-x.n);return [...new Set(c.flatMap(x=>x.a))].filter(a=>a.length>=3&&ex(a)).slice(0,4)};
+      let alts=pick(cw);if(!alts.length)alts=pick(cp);
+      if(alts.length)r=alts}FZC.set(t,r)}
+  if(r){FZ.push({t,alts:r});return r}return t}
 function parseQ(s){const pos=[],neg=[];const re=/(-?)"([^"]+)"|(-?)(\S+)/g;let m;while((m=re.exec(s))){const isNeg=(m[1]||m[3])==='-';let t=m[2]!=null?m[2]:m[4];t=fold(t.trim());if(!t||t==='-')continue;(isNeg?neg:pos).push(t)}return{pos,neg}}
 const isW=c=>c!=null&&/[\p{L}\p{N}]/u.test(c);
-function findAll(f,t,ww){const r=[];let i=f.indexOf(t);while(i>=0){if(!ww||(!isW(f[i-1])&&!isW(f[i+t.length])))r.push([i,i+t.length]);i=f.indexOf(t,i+1)}return r}
-function has(f,t,ww){return ww?findAll(f,t,ww).length>0:f.indexOf(t)>=0}
+function findAll(f,t,ww){if(Array.isArray(t)){const r=[];for(const x of t)r.push(...findAll(f,x,ww));return r}const r=[];let i=f.indexOf(t);while(i>=0){if(!ww||(!isW(f[i-1])&&!isW(f[i+t.length])))r.push([i,i+t.length]);i=f.indexOf(t,i+1)}return r}
+function has(f,t,ww){if(Array.isArray(t))return t.some(x=>has(f,x,ww));return ww?findAll(f,t,ww).length>0:f.indexOf(t)>=0}
 function runSearch(){
   const q1=$('q').value,q2=$('q2').value,sc=document.querySelector('input[name=sc]:checked').value,ww=$('ww').checked,tOnly=$('to').checked;
-  const A=parseQ(q1),B=parseQ(q2);const pos=[...A.pos,...B.pos],neg=[...A.neg,...B.neg];
+  const A=parseQ(q1),B=parseQ(q2);FZ=[];const pos=[...A.pos,...B.pos].map(fuzz),neg=[...A.neg,...B.neg];
   HITS=[];HI=-1;byPage={};
   if(!pos.length){renderEmpty();redrawAll();updCounter();updSrc({});return}
   const docCount={};
@@ -233,6 +253,7 @@ function renderResults(pos,tl,res,docCount,ww){
   const R=$('res');let h='';
   const nPages=new Set(HITS.map(x=>x.g)).size;
   h+=`<div class="sum">${HITS.length} Fundstelle${HITS.length===1?'':'n'} auf ${nPages} Seite${nPages===1?'':'n'}</div>`;
+  FZ.forEach(z=>{h+=`<div class="fz">Kein Treffer für «${esc(z.t)}» – ähnlich geschrieben gefunden: <b>${z.alts.map(esc).join(', ')}</b></div>`});
   // titles
   h+=`<h3>Kapitel und Titel mit dem Begriff</h3>`;
   if(tl.length){h+='<div class="tl">';tl.slice(0,60).forEach((t,k)=>{h+=`<a data-t="${titles.indexOf(t)}"><span class="pg">${esc(pgLab(t.d,t.p))}</span>${docs[t.d].kind!=='lh'?'<b style="color:var(--acc);font-size:11px">'+esc(docs[t.d].k)+'</b> ':''}${hlTitle(t.t,pos,ww)}</a>`});if(tl.length>60)h+=`<div class="empty">… ${tl.length-60} weitere</div>`;h+='</div>'}
@@ -252,7 +273,7 @@ function renderResults(pos,tl,res,docCount,ww){
     if(c!==curC){close();h+=`</div><div class="cg"><div class="ch">${esc(chName(c==='null'?null:c))}${(s&&s.auto&&c!=='null')?' <span style="font-weight:400;color:#999">(autom.)</span>':''}</div>`;curC=c;curS=null}
     if(sk!==curS){close();if(curS!==null)h+='</div>';curS=sk;sn=0;h+=`<div class="sg"><div class="sh">${s?esc((s.num?s.num+' ':'')+s.t):'—'}</div>`}
     sn++;if(sn===4){h+=`<button class="more">+ weitere anzeigen</button><div class="rest" style="display:none">`;open=true}
-    h+=`<div class="hit" data-b="${r.i}" data-h="${r.first}"><span class="pg">${esc(pgLab(b[0],b[1]))}</span>${snippet(b,r.occ)}</div>`;
+    h+=`<div class="hit" data-b="${r.i}" data-h="${r.first}"><span class="pg">${esc(pgLab(b[0],b[1]))}</span>${b[6]?'<span class="ocr" title="Text aus einem Bild (automatisch erkannt, kann Lesefehler enthalten)">Bildtext</span> ':''}${snippet(b,r.occ)}</div>`;
   });
   close();h+='</div></div></div></div>';
   R.innerHTML=h;

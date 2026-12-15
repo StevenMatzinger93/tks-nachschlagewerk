@@ -212,6 +212,26 @@ for di,id in enumerate(ORDER):
             BLOCKS.append([di,pi,si,txt,offs,boxes])
             if kind=='lh' and si is not None and SECS[si]['ch'] not in (None,'0',SOLCH):
                 all_lh_ch_text[SECS[si]['ch']].append(txt)
+    # Text aus Bildern (OCR), siehe werkzeug/ocr.py
+    ocrf=os.path.join(Q,'ocr',id+'.json')
+    if os.path.exists(ocrf):
+        import hashlib
+        oc=json.load(open(ocrf,encoding='utf-8'))
+        pdfp=[e for e in CFG['dokumente'] if did(e)==id][0]['datei']
+        if oc.get('hash')!=hashlib.sha256(open(os.path.join(Q,pdfp),'rb').read()).hexdigest()[:16]:
+            report.setdefault('ocr_veraltet',[]).append(short)
+        else:
+            for pk,regs in oc['pages'].items():
+                pi=int(pk); sc=1000/pages[pi]['W']
+                for reg in regs:
+                    txt='';offs=[];boxes=[]
+                    for w in reg['w']:
+                        offs.append(len(txt)); txt+=w[4]+' '
+                        boxes+=[round(w[0]*sc),round(w[1]*sc),round(w[2]*sc),round(w[3]*sc)]
+                    txt=txt.rstrip(); y0=min(w[1] for w in reg['w']); si=None
+                    for j in range(s0,len(SECS)):
+                        if (SECS[j]['p'],SECS[j]['y'])<=(pi,y0+2): si=j
+                    BLOCKS.append([di,pi,si,txt,offs,boxes,1]); report['ocr_woerter']=report.get('ocr_woerter',0)+len(reg['w'])
     # image-heavy LH pages
     if kind=='lh':
         for pi,p in enumerate(pages):

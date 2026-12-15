@@ -49,6 +49,7 @@ Unter **Assets** liegt zusätzlich **`TKS_Nachschlagewerk.html`**. Diese Datei h
 |---|---|
 | `subnetz` | findet auch *Subnetz-Maske*, *Subnetzen* … (Wortteile, Gross-/Kleinschreibung und Umlaute egal) |
 | `subnetz maske` | beide Wörter müssen vorkommen |
+| `subnezmaske` (Tippfehler) | findet nichts Wörtliches → sucht automatisch nach ähnlich geschriebenen Wörtern und zeigt an, welche |
 | `"offene TCP"` | genau diese Wortfolge |
 | `tcp -udp` | *tcp*, aber nicht dort, wo auch *udp* steht |
 | 2. Feld **«Eingrenzen»** | zusätzlicher Begriff, der ebenfalls vorkommen muss |
@@ -109,7 +110,7 @@ Die vollständige Liste steht in [`quellen/dokumente.json`](quellen/dokumente.js
 
 ### Grenzen
 
-- Text **in Bildern** (Screenshots, Schemas) ist nicht durchsuchbar. Fast reine Bildseiten im Lehrheft: S. 8, 9, 21, 87, 119, 133, 177, 184, 227, 280.
+- Text **in Bildern** (Screenshots, Schemas) wird per Texterkennung (OCR) gefunden und ist in der Trefferliste mit «Bildtext» markiert. Die Erkennung ist nicht fehlerfrei: sehr kleine, schräge oder handschriftliche Beschriftungen können fehlen oder falsch gelesen sein.
 - Bei Wiederholungsfragen und Aufgabenblättern ist die **Kapitelzuordnung automatisch** (nach Inhalt) und mit *(autom.)* markiert – einzelne Zuordnungen können danebenliegen.
 
 ---

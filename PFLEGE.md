@@ -31,6 +31,7 @@ quellen/original/         unveränderte Originale von Lehrheft und Wiederholungs
 loesungsheft/eintragen.py trägt die Lösungen aus loes_content.py direkt in die PDFs ein (quellen/original -> quellen)
 loesungsheft/             Inhalt des Lösungshefts (loes_content.py) und Generator (mkloes.py)
 werkzeug/bauen.py         baut dist/TKS_Nachschlagewerk.html aus den Quellen
+werkzeug/ocr.py           Texterkennung für Bilder -> quellen/ocr/*.json (nach neuen/geänderten PDFs einmal ausführen)
 werkzeug/build.py         Textanalyse: Kapitel, Abschnitte, Titel, Suchindex
 werkzeug/template.html    Oberfläche (Suche, Anzeige)
 app/                      Windows-App (Fenster mit WebView2) + Icon
@@ -61,6 +62,8 @@ Linux/WSL mit Python 3:
 ```bash
 sudo apt install poppler-utils
 pip install pillow
+sudo apt install tesseract-ocr tesseract-ocr-deu && pip install pymupdf
+python werkzeug/ocr.py                # Text in Bildern erkennen (nur bei neuen/geänderten PDFs nötig)
 python werkzeug/bauen.py              # -> dist/TKS_Nachschlagewerk.html
 # Lösungsheft neu erzeugen (nur wenn loes_content.py geändert wurde):
 pip install playwright && playwright install chromium

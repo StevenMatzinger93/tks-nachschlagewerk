@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.2.0 – 15.12.2026
+
+Die Suche findet mehr.
+
+- Tippfehler werden toleriert: Findet ein Begriff nichts, sucht das Nachschlagewerk nach ähnlich geschriebenen Wörtern (z. B. `subnezmaske`, `profinett`) und zeigt an, wonach es stattdessen gesucht hat
+- Text in Bildern ist durchsuchbar (Texterkennung/OCR): Beschriftungen in Schemas, Screenshots und Grafiken werden gefunden und auf dem Bild markiert; solche Treffer sind mit «Bildtext» gekennzeichnet
+
 ## 1.1.0 – 15.12.2026
 
 Lösungen stehen jetzt direkt bei den Fragen.
