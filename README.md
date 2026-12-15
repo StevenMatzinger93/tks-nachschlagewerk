@@ -103,6 +103,8 @@ Bei **leerem Suchfeld** zeigt die linke Seite das **Inhaltsverzeichnis** des Leh
 
 Die vollständige Liste steht in [`quellen/dokumente.json`](quellen/dokumente.json), die Änderungen pro Version im [CHANGELOG](CHANGELOG.md).
 
+**Lösungen direkt bei den Fragen:** Im Lehrheft und auf den Wiederholungsfragen-Blättern steht die Lösung **blau unter jeder Frage**. Das Lösungsheft (LÖS) fasst alle Fragen und Antworten zusätzlich an einem Ort zusammen.
+
 **Zum Lösungsheft:** Jede Antwort ist markiert – **LH-Lösung** (aus dem Lehrheft, Kap. 16), **WF-Antwort** (Antwortblatt) oder **Ergänzt** (zusätzlich erarbeitet, mit Fundstelle im Lehrheft; «nicht im LH» = allgemeines Fachwissen). Ergänzte Antworten bitte selbst kurz gegenprüfen.
 
 ### Grenzen

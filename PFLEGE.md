@@ -26,7 +26,9 @@
 ## Aufbau des Repos
 
 ```
-quellen/                  alle PDFs + dokumente.json (Reihenfolge, Name, Kürzel, Art)
+quellen/                  alle PDFs (mit eingetragenen Lösungen) + dokumente.json (Reihenfolge, Name, Kürzel, Art)
+quellen/original/         unveränderte Originale von Lehrheft und Wiederholungsfragen
+loesungsheft/eintragen.py trägt die Lösungen aus loes_content.py direkt in die PDFs ein (quellen/original -> quellen)
 loesungsheft/             Inhalt des Lösungshefts (loes_content.py) und Generator (mkloes.py)
 werkzeug/bauen.py         baut dist/TKS_Nachschlagewerk.html aus den Quellen
 werkzeug/build.py         Textanalyse: Kapitel, Abschnitte, Titel, Suchindex
@@ -63,6 +65,8 @@ python werkzeug/bauen.py              # -> dist/TKS_Nachschlagewerk.html
 # Lösungsheft neu erzeugen (nur wenn loes_content.py geändert wurde):
 pip install playwright && playwright install chromium
 python loesungsheft/mkloes.py         # -> quellen/01_Loesungsheft_TKS.pdf
+pip install pymupdf
+python loesungsheft/eintragen.py      # Lösungen in Lehrheft und Wiederholungsfragen eintragen
 ```
 
 Neue Version veröffentlichen:
