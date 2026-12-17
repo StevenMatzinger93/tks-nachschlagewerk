@@ -42,9 +42,8 @@ def im_browser_oeffnen(html):
 
 
 def versionierte_seite(html, eigene):
-    stamm = HTML_NAME[:-5]
-    ziel = os.path.join(os.path.dirname(html), f"{stamm}_v{eigene}_{os.path.getsize(html)}.html")
-    if os.path.exists(ziel):
+    ziel = os.path.join(os.path.dirname(html), f"{HTML_NAME[:-5]}_v{eigene}.html")
+    if os.path.exists(ziel) or not os.path.exists(html):
         return ziel
     try:
         os.replace(html, ziel)          # im entpackten Ordner der exe: sofort, ohne Kopie
@@ -61,6 +60,10 @@ def main():
     eigene = version()
     if "--selftest" in sys.argv:
         ok = os.path.exists(html) and os.path.getsize(html) > 1_000_000
+        if ok:
+            seite = versionierte_seite(html, eigene)
+            ok = os.path.getsize(seite) > 1_000_000 and seite.endswith(f"_v{eigene}.html")
+            html = seite
         print(f"{TITEL} v{eigene}: HTML {'OK' if ok else 'FEHLT'} ({os.path.getsize(html) if ok else 0} Bytes)")
         sys.exit(0 if ok else 1)
     if "--browser" in sys.argv:
