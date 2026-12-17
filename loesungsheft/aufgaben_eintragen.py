@@ -87,7 +87,7 @@ def aufgabenblaetter():
                 y0 = bild[0].y0 if bild else r[3] + 4; x0 = (bild[0].x1 + 16) if bild else r[0]
                 draw(page, fitz.Rect(x0, y0, page.rect.width - 60, 0), a['kurz'], 9)
             print(fn, 'Lösungen neben den Bildern')
-        elif blatt.get('kuerzel') == 'A-L18':     # L18: Lösungen ins freie Feld unter den Fragen
+        elif blatt.get('kuerzel') == 'AU-L18':     # L18: Lösungen ins freie Feld unter den Fragen
             page = doc[0]; zs = zeilen(page, 40, 780)
             inhalt = [z for z in zs if not re.match(r'^TKS_L18', z[1])]
             y = max(z[0][3] for z in inhalt) + 12; x0, x1 = 70, 530
@@ -128,7 +128,7 @@ def kopfzeile(page):
 
 
 def lehrheft_praxis():
-    path = os.path.join(OUT, '00_Lehrheft_TKS.pdf'); doc = fitz.open(path)
+    path = os.path.join(OUT, 'LH_Lehrheft_TKS.pdf'); doc = fitz.open(path)
     texte = [p.get_text() for p in doc]
     plan = []
     for pr in PRAXIS:

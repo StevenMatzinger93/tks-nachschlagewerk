@@ -1,5 +1,15 @@
 # Änderungen
 
+## 1.5.0 – 17.12.2026
+
+Alle drei Prüfungen mit Musterlösung, Dateien nach Kategorie geordnet, neuer Reiter «Rechner».
+
+- Neu: **LZK1** (Prüfung 1, 15 Aufgaben) und **LZK2** (Prüfung 2, 16 Aufgaben) mit Musterlösung; Prüfung 3 heisst jetzt **LZK3**
+- Alle Dateien tragen eine Kategorie im Kürzel und im Dateinamen: LH Lehrheft, LÖS Lösungsheft, LZK Prüfungen, WH Wiederholungsfragen (vorher WF), AU Aufgabenblätter (vorher A-), UL Unterlagen (Wireshark, vorher WS), CODE Programmcode
+- Quellenauswahl und Dokumentliste nach Kategorie gruppiert, mit Knöpfen «Nur LZK», «Nur WH», «Nur AU» …
+- Suche findet Dokumente auch über Kürzel und Namen (z. B. `LZK1`, `WH13`, `Prüfung`) und zeigt sie zuoberst
+- Neuer Reiter **🧮 Rechner**: IP-Adresse/Subnetz, Range → Präfix, Subnetze bilden, MAC-Adresse, Zahlensysteme, Übertragungszeit, Effizienz, Buszykluszeit, Wellenlänge, PROFIdrive Drehzahl, Steuerwort STW1 und Zustandswort ZSW1, jeweils mit Rechenweg und Lehrheft-Verweis
+
 ## 1.4.0 – 17.12.2026
 
 Alle Aufgaben sind gelöst, und neue Versionen werden deutlich angezeigt.

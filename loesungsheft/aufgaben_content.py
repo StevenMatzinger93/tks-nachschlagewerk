@@ -6,7 +6,7 @@
 
 AUFGABENBLAETTER = [
 # ------------------------------------------------------------------------------------------ L10
-{'datei': 'L10_Aufgaben.pdf', 'kuerzel': 'A-L10', 'titel': 'Aufgaben L10 – Flanken, CASE, Funktionsbaustein (ST)',
+{'datei': 'AU_L10_Aufgaben.pdf', 'kuerzel': 'AU-L10', 'titel': 'Aufgaben L10 – Flanken, CASE, Funktionsbaustein (ST)',
  'aufgaben': [
   {'nr': '1', 'anker': '1) Flankenerkennung', 'titel': 'Flankenerkennung (IF THEN ELSE)', 'kurz': 'Lösung: Seite 2 – Eingang mit dem Wert des letzten Zyklus vergleichen.',
    'loesung': [
@@ -135,7 +135,7 @@ iFehler   := fbRechnen.iFehler;     (* 0 *)'''),
    ]},
  ]},
 # ------------------------------------------------------------------------------------------ L16
-{'datei': 'L16_Aufgaben.pdf', 'kuerzel': 'A-L16', 'titel': 'Aufgaben L16 – Loop, Taskzeit, Visualisierung, FirstScan, Lauflicht (ST)',
+{'datei': 'AU_L16_Aufgaben.pdf', 'kuerzel': 'AU-L16', 'titel': 'Aufgaben L16 – Loop, Taskzeit, Visualisierung, FirstScan, Lauflicht (ST)',
  'aufgaben': [
   {'nr': '1', 'anker': '1) Loop', 'titel': 'Loop (FOR TO DO) mit SIZEOF', 'kurz': 'Lösung: Seite 2 – Max. Index = SIZEOF(Array) / SIZEOF(Element) - 1.',
    'loesung': [
@@ -250,7 +250,7 @@ xFirstScan := FALSE;'''),
    ]},
  ]},
 # ------------------------------------------------------------------------------------------ L18
-{'datei': 'L18_Aufgaben.pdf', 'kuerzel': 'A-L18', 'titel': 'Aufgaben L18 – MAC- und IP-Adresse, Subnetzmaske',
+{'datei': 'AU_L18_Aufgaben.pdf', 'kuerzel': 'AU-L18', 'titel': 'Aufgaben L18 – MAC- und IP-Adresse, Subnetzmaske',
  'aufgaben': [
   {'nr': '1', 'anker': '1) MAC und IP', 'titel': 'MAC- und IP-Adresse des eigenen PCs', 'kurz': '',
    'loesung': [
@@ -268,14 +268,14 @@ xFirstScan := FALSE;'''),
    ]},
  ]},
 # ------------------------------------------------------------------------------------------ L33
-{'datei': 'L33_Aufgaben.pdf', 'kuerzel': 'A-L33', 'titel': 'Aufgaben L33 – PROFIdrive Applikationsklassen', 'inline_only': True,
+{'datei': 'AU_L33_Aufgaben.pdf', 'kuerzel': 'AU-L33', 'titel': 'Aufgaben L33 – PROFIdrive Applikationsklassen', 'inline_only': True,
  'aufgaben': [
   {'nr': '1', 'anker': '1) Hochregallager', 'titel': 'Hochregallager', 'kurz': 'Lösung: AK3 – Positionierantrieb (Lageregelung im Antrieb, Ein-Achs-Positionierung).', 'loesung': []},
   {'nr': '2', 'anker': '2) Pumpen', 'titel': 'Pumpen', 'kurz': 'Lösung: AK1 – Standardantrieb mit Drehzahlsollwert (Pumpen, Lüfter, Förderbänder).', 'loesung': []},
   {'nr': '3', 'anker': '3) Papiermaschinen', 'titel': 'Papiermaschinen', 'kurz': 'Lösung: AK6 – dezentrale Automatisierung, taktsynchron mit Querverkehr (Warenbahn im Gleichlauf).', 'loesung': []},
  ]},
 # ------------------------------------------------------------------------------------------ Wireshark
-{'datei': 'L21_Netzwerkanalyse_Wireshark.pdf', 'kuerzel': 'WS', 'titel': 'Lernaufgabe zu Netzwerkanalyse mit Wireshark (Kap. 5.7)', 'am_ende': True,
+{'datei': 'UL_L21_Netzwerkanalyse_Wireshark.pdf', 'kuerzel': 'UL-WS', 'titel': 'Lernaufgabe zu Netzwerkanalyse mit Wireshark (Kap. 5.7)', 'am_ende': True,
  'aufgaben': [
   {'nr': '1', 'anker': '1) Weg zum Server', 'titel': 'Weg zum Server / IP-Adressen', 'kurz': 'Lösung: Seite 8.',
    'loesung': [

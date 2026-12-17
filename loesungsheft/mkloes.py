@@ -1,4 +1,4 @@
-"""Erzeugt quellen/01_Loesungsheft_TKS.pdf aus loes_content.py.
+"""Erzeugt quellen/LOES_Loesungsheft_TKS.pdf aus loes_content.py.
 Aufruf: python loesungsheft/mkloes.py   (braucht: pip install playwright && playwright install chromium)
 """
 import html, asyncio, sys, os
@@ -33,8 +33,8 @@ h3{font-size:13pt;margin:14pt 0 2pt;break-after:avoid;border-bottom:1px solid #b
 '''+CSS+'''
 </style></head><body>
 <h1>Lösungsheft TKS</h1>
-<p class="lead">Alle Fragen und Aufgaben aus dem Lehrheft und alle Wiederholungsfragen L05–L57 mit Antworten.<br>
-Kennzeichnung: <b style="color:#1d4ed8">LH-Lösung</b> = Lösungsvorschlag aus dem Lehrheft Kap. 16 (mit Seitenzahl) · <b style="color:#047857">WF-Antwort</b> = Antwortblatt der Wiederholungsfragen · <b style="color:#c2410c">Ergänzt</b> = von Claude ergänzt oder korrigiert, mit Fundstelle im Lehrheft bzw. «nicht im LH», wenn die Antwort aus allgemeinem Fachwissen stammt. Ergänzte Antworten bitte vor der Prüfung kurz gegenprüfen.<br>
+<p class="lead">Alle Fragen und Aufgaben aus dem Lehrheft und alle Wiederholungsfragen L05–L57 mit Antworten (Kürzel WH).<br>
+Kennzeichnung: <b style="color:#1d4ed8">LH-Lösung</b> = Lösungsvorschlag aus dem Lehrheft Kap. 16 (mit Seitenzahl) · <b style="color:#047857">WH-Antwort</b> = Antwortblatt der Wiederholungsfragen · <b style="color:#c2410c">Ergänzt</b> = von Claude ergänzt oder korrigiert, mit Fundstelle im Lehrheft bzw. «nicht im LH», wenn die Antwort aus allgemeinem Fachwissen stammt. Ergänzte Antworten bitte vor der Prüfung kurz gegenprüfen.<br>
 Teil C enthält die Lösungsvorschläge zu den Aufgabenblättern (L10, L16, L18, L33) und zur Wireshark-Lernaufgabe, Teil D die Lösungsvorschläge zu allen praktischen Aufgaben im Lehrheft. Diese stehen auch direkt in den Dokumenten bei der jeweiligen Aufgabe.</p>
 <h2>Teil A – Fragen und Aufgaben aus dem Lehrheft</h2>
 '''
@@ -62,7 +62,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page()
         await pg.goto('file://'+TMP.replace(os.sep,'/') if TMP.startswith('/') else 'file:///'+TMP.replace(os.sep,'/'))
-        await pg.pdf(path=os.path.join(ROOT,'quellen','01_Loesungsheft_TKS.pdf'),format='A4',print_background=True,
+        await pg.pdf(path=os.path.join(ROOT,'quellen','LOES_Loesungsheft_TKS.pdf'),format='A4',print_background=True,
             display_header_footer=True,header_template='<span></span>',
             footer_template='<div style="font-size:8px;width:100%;text-align:center;color:#888">Lösungsheft TKS · Seite <span class="pageNumber"></span> von <span class="totalPages"></span></div>',
             margin={'top':'18mm','bottom':'18mm','left':'20mm','right':'18mm'})

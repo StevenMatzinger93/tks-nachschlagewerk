@@ -48,6 +48,7 @@ werkzeug/bauen.py         baut dist/TKS_Nachschlagewerk.html aus den Quellen
 werkzeug/ocr.py           Texterkennung für Bilder -> quellen/ocr/*.json (nach neuen/geänderten PDFs einmal ausführen)
 werkzeug/build.py         Textanalyse: Kapitel, Abschnitte, Titel, Suchindex
 werkzeug/template.html    Oberfläche (Suche, Anzeige)
+werkzeug/rechner.html     Reiter «Rechner» (wird beim Bauen eingefügt)
 app/                      Windows-App (Fenster mit WebView2) + Icon
 .github/workflows/        automatischer Bau der exe und Veröffentlichung, sobald VERSION geändert wird
 VERSION                   aktuelle Versionsnummer
@@ -58,14 +59,16 @@ CHANGELOG.md              Änderungen pro Version (erscheint im Release-Text)
 
 ```json
 {
-  "datei": "L61_Wiederholungsfragen_L57-60.pdf",
+  "datei": "WH_L61_Wiederholungsfragen_L57-60.pdf",
   "name": "Wiederholungsfragen Lektion 57–60 (L61)",
-  "kuerzel": "WF57-60",
-  "art": "wf"
+  "kuerzel": "WH57-60",
+  "art": "wf",
+  "kategorie": "WH"
 }
 ```
 
 - **Reihenfolge** in der Liste = Reihenfolge im Nachschlagewerk (Lehrheft zuerst, dann nach Lektion).
+- **kategorie** (= Anfang von Dateiname und Kürzel): `LH` Lehrheft · `LÖS` Lösungsheft (Datei `LOES_…`) · `LZK` Prüfungen · `WH` Wiederholungsfragen · `AU` Aufgabenblätter · `UL` weitere Unterlagen · `CODE` Programmcode. Daraus entstehen die Gruppen und Knöpfe «Nur …» in der Quellenauswahl.
 - **art:** `lh` Lehrheft · `loes` Lösungsheft · `wf` Wiederholungsfragen · `auf` Aufgabenblatt · `ws` Unterlage mit nummerierten Kapiteln · `code` Programmcode
 - **kapitel** (optional): feste Kapitelzuordnung, z. B. `"kapitel": "5"`. Ohne Angabe wird automatisch nach Inhalt zugeordnet.
 
@@ -82,7 +85,7 @@ python werkzeug/bauen.py              # -> dist/TKS_Nachschlagewerk.html
 # Lösungen neu eintragen und Lösungsheft erzeugen (nach Änderungen an loes_content.py / aufgaben_content.py):
 pip install pymupdf playwright && playwright install chromium
 python loesungsheft/eintragen.py      # immer ganz laufen lassen: startet bei quellen/original
-python loesungsheft/mkloes.py         # -> quellen/01_Loesungsheft_TKS.pdf
+python loesungsheft/mkloes.py         # -> quellen/LOES_Loesungsheft_TKS.pdf
 python werkzeug/ocr.py                # danach Texterkennung für die geänderten PDFs
 ```
 

@@ -164,7 +164,7 @@ def fill_lh_page(doc, pno, cuts, x0=137, x1=541, bottom=796):
 
 
 def lehrheft():
-    doc = fitz.open(os.path.join(ORIG, '00_Lehrheft_TKS.pdf'))
+    doc = fitz.open(os.path.join(ORIG, 'LH_Lehrheft_TKS.pdf'))
     off = 1  # PDF-Index = gedruckte Seite + 1
     for num, title, src, qs in TEIL_A:
         m = re.search(r'LH S\. (\d+)', src); pno = int(m.group(1)) + off; page = doc[pno]; rs = rows(page)
@@ -205,7 +205,7 @@ def lehrheft():
         print(num, 'S.%d' % (pno - off), fill_lh_page(doc, pno, cuts))
     try: doc.subset_fonts()
     except Exception: pass
-    doc.save(os.path.join(OUT, '00_Lehrheft_TKS.pdf'), garbage=4, deflate=True)
+    doc.save(os.path.join(OUT, 'LH_Lehrheft_TKS.pdf'), garbage=4, deflate=True)
 
 
 def paragraph_end(rs, r):
@@ -222,57 +222,57 @@ B = {k: {n: a for n, q, a in qs} for k, t, note, qs in TEIL_B}
 def w(k, n): return antwort(B[k][n])
 
 WFSPEC = {
- 'L05_Wiederholungsfragen_L01-04.pdf': [('1. In welcher', w('WF1-4', '1')), ('2. Für was', w('WF1-4', '2')), ('3. Was passiert', w('WF1-4', '3')), ('4. In welche', w('WF1-4', '4'))],
- 'L09_Wiederholungsfragen_L05-08.pdf': [('1. Was für eine', w('WF5-8', '1')),
+ 'WH_L05_Wiederholungsfragen_L01-04.pdf': [('1. In welcher', w('WH1-4', '1')), ('2. Für was', w('WH1-4', '2')), ('3. Was passiert', w('WH1-4', '3')), ('4. In welche', w('WH1-4', '4'))],
+ 'WH_L09_Wiederholungsfragen_L05-08.pdf': [('1. Was für eine', w('WH5-8', '1')),
     ('2. A) Was für', 'Lösung: Galvanische, induktive, kapazitive und elektromagnetische Einkopplung.'),
     ('B) Was kann', 'Lösung: Abgeschirmte Kabel mit beidseitig aufgelegtem Schirm; Kommunikationskabel möglichst getrennt verlegen.\nErgänzt: Details in LH 2.3 «Störmechanismen bei Kabel und deren Beseitigung» (S. 27).'),
-    ('3. Sie lesen', w('WF5-8', '3')), ('4. Sie haben', w('WF5-8', '4'))],
- 'L13_Wiederholungsfragen_L09-12.pdf': [('1. Was unterscheidet', w('WF9-12', '1')),
+    ('3. Sie lesen', w('WH5-8', '3')), ('4. Sie haben', w('WH5-8', '4'))],
+ 'WH_L13_Wiederholungsfragen_L09-12.pdf': [('1. Was unterscheidet', w('WH9-12', '1')),
     ('2. A) Was ist', 'Lösung: Die Variable kann nur vordefinierte Werte annehmen.'),
     ('B) Wie kann', 'Lösung: Für Statusrückmeldungen und Schrittabläufe; durch die benannten Werte ist der Code besser lesbar.\nErgänzt: Beispiel: TYPE E_State : (STOPPED := 0, RUNNING := 1, ERROR := 2); END_TYPE (LH 3.4.6, S. 61)'),
-    ('3. Erfinde', w('WF9-12', '3')), ('4. Wie erstellt', w('WF9-12', '4'))],
- 'L17_Wiederholungsfragen_L13-16.pdf': [('1. A) Wie kann', 'Lösung: Im Visualization Manager die Web-Visualisierung aktivieren und die Startvisualisierung wählen.'),
+    ('3. Erfinde', w('WH9-12', '3')), ('4. Wie erstellt', w('WH9-12', '4'))],
+ 'WH_L17_Wiederholungsfragen_L13-16.pdf': [('1. A) Wie kann', 'Lösung: Im Visualization Manager die Web-Visualisierung aktivieren und die Startvisualisierung wählen.'),
     ('B) Wie lautet', 'Lösung: http://<IP der Steuerung>:8080/webvisu.htm (lokal: localhost)'),
-    ('2. Was bedeutet', w('WF13-16', '2')), ('3. Bei einer', w('WF13-16', '3')), ('4. Was macht', w('WF13-16', '4'))],
- 'L21_Wiederholungsfragen_L17-20.pdf': [('1. Was macht', w('WF17-20', '1')), ('2. Was ist RFC', w('WF17-20', '2')),
+    ('2. Was bedeutet', w('WH13-16', '2')), ('3. Bei einer', w('WH13-16', '3')), ('4. Was macht', w('WH13-16', '4'))],
+ 'WH_L21_Wiederholungsfragen_L17-20.pdf': [('1. Was macht', w('WH17-20', '1')), ('2. Was ist RFC', w('WH17-20', '2')),
     ('3. A) Wie heisst', 'Lösung: CSMA/CD (Carrier Sense Multiple Access with Collision Detection).'),
     ('B) Wie funktioniert', 'Lösung: «Stammtisch»-Prinzip: Die Station wartet, bis der Bus frei ist. Bei einer Kollision bemerken es beide Sender, brechen ab und versuchen es nach einer zufälligen Wartezeit erneut.'),
-    ('4. Wie funktioniert', w('WF17-20', '4'))],
- 'L25_Wiederholungsfragen_L21-24.pdf': [('a) Netzwerk', 'Lösung: Telegramm verpacken und im eigenen (lokalen) Netz versenden.'),
+    ('4. Wie funktioniert', w('WH17-20', '4'))],
+ 'WH_L25_Wiederholungsfragen_L21-24.pdf': [('a) Netzwerk', 'Lösung: Telegramm verpacken und im eigenen (lokalen) Netz versenden.'),
     ('b) Internet', 'Lösung: Datenpakete über hierarchische Netze transportieren (IP-Adressierung, Routing).'),
     ('c) Transport', 'Lösung: TCP: verbindungsorientiert, verbindet Prozesse, korrigiert Übertragungsfehler, garantiert die Reihenfolge.'),
-    ('2. Erkläre', w('WF21-24', '2')), ('3. Wo macht', w('WF21-24', '3')), ('4. Was ist ICMP', w('WF21-24', '4'))],
- 'L29_Wiederholungsfragen_L25-28.pdf': [('1. Erklären', w('WF25-28', '1')), ('2. Warum', w('WF25-28', '2')), ('3. Was ist', w('WF25-28', '3')), ('4. Braucht', w('WF25-28', '4'))],
- 'L33_Wiederholungsfragen_L29-32.pdf': [('1. Was ist', w('WF29-32', '1')),
+    ('2. Erkläre', w('WH21-24', '2')), ('3. Wo macht', w('WH21-24', '3')), ('4. Was ist ICMP', w('WH21-24', '4'))],
+ 'WH_L29_Wiederholungsfragen_L25-28.pdf': [('1. Erklären', w('WH25-28', '1')), ('2. Warum', w('WH25-28', '2')), ('3. Was ist', w('WH25-28', '3')), ('4. Braucht', w('WH25-28', '4'))],
+ 'WH_L33_Wiederholungsfragen_L29-32.pdf': [('1. Was ist', w('WH29-32', '1')),
     ('=- NRT', 'Non-Realtime'), ('=- RT', 'Realtime'), ('=- IRT', 'Isochronous Realtime'), ('=- DFP', 'Dynamic Frame Packing'),
-    ('3. Nenne', w('WF29-32', '3')), ('4. Was macht', w('WF29-32', '4'))],
- 'L37_Wiederholungsfragen_L33-36.pdf': [('1. A) Wie viele', 'Lösung: 6'),
+    ('3. Nenne', w('WH29-32', '3')), ('4. Was macht', w('WH29-32', '4'))],
+ 'WH_L37_Wiederholungsfragen_L33-36.pdf': [('1. A) Wie viele', 'Lösung: 6'),
     ('B) Worin', 'Lösung: AK1: Antrieb über Hauptsollwert (Drehzahl), Regelung im Antrieb. AK2: wie 1, zusätzlich dezentrale Technologiefunktionen/Querverkehr. AK3: Positionierantrieb (Lageregelung im Antrieb). AK4/5: zentrale Bewegungsführung, Drehzahl-Sollwert- und Lage-Istwert-Schnittstelle, taktsynchron. AK6: wie 5, zusätzlich Querverkehr, winkelsynchron.'),
-    ('2. Was ist', w('WF33-36', '2')), ('3. Wie ist die', w('WF33-36', '3')), ('4. Wie ist das', w('WF33-36', '4'))],
- 'L41_Wiederholungsfragen_L37-40.pdf': [('1. A) Erklären', 'Lösung: Netzwerkvariablen werden definiert und per UDP-Broadcast versendet. Alle CPUs empfangen, nur die mit der passenden Listen-ID wertet aus. Pro Variable nur eine Richtung.'),
+    ('2. Was ist', w('WH33-36', '2')), ('3. Wie ist die', w('WH33-36', '3')), ('4. Wie ist das', w('WH33-36', '4'))],
+ 'WH_L41_Wiederholungsfragen_L37-40.pdf': [('1. A) Erklären', 'Lösung: Netzwerkvariablen werden definiert und per UDP-Broadcast versendet. Alle CPUs empfangen, nur die mit der passenden Listen-ID wertet aus. Pro Variable nur eine Richtung.'),
     ('B) Was braucht', 'Lösung: Auf den Steuerungen muss ein CODESYS-Runtime laufen, das Netzwerkvariablen unterstützt.'),
-    ('2. Für Antriebe', w('WF37-40', '2')),
+    ('2. Für Antriebe', w('WH37-40', '2')),
     ('3. A) Mit welchem', 'Lösung: DP-V2'),
     ('B) Was wird', 'Lösung: Andere Slaves hören mit, wenn der Master Daten von einem Slave anfordert; effizientere Kommunikation, schnelle achsübergreifende Regelungen.'),
-    ('4. Was ist DHCP', w('WF37-40', '4'))],
- 'L45_Wiederholungsfragen_L41-44.pdf': [('1. Wie können', w('WF41-44', '1')), ('2. Wie kann', w('WF41-44', '2')), ('3. Was sind', w('WF41-44', '3')), ('4. Was bedeutet', w('WF41-44', '4'))],
- 'L49_Wiederholungsfragen_L45-48.pdf': [('1. Was ist', w('WF45-48', '1')), ('2. Wie kann', w('WF45-48', '2')),
+    ('4. Was ist DHCP', w('WH37-40', '4'))],
+ 'WH_L45_Wiederholungsfragen_L41-44.pdf': [('1. Wie können', w('WH41-44', '1')), ('2. Wie kann', w('WH41-44', '2')), ('3. Was sind', w('WH41-44', '3')), ('4. Was bedeutet', w('WH41-44', '4'))],
+ 'WH_L49_Wiederholungsfragen_L45-48.pdf': [('1. Was ist', w('WH45-48', '1')), ('2. Wie kann', w('WH45-48', '2')),
     ('3. A) Welchen', 'Lösung: CASE'),
     ('B) Machen', 'Lösung:\nCASE eState OF\n0: (* Befehle Schritt 0 *)\nIF Bedingung THEN eState := 10; END_IF\n10: (* Befehle Schritt 10 *) ...\nEND_CASE'),
-    ('4. Warum', w('WF45-48', '4')),
+    ('4. Warum', w('WH45-48', '4')),
     ('5. A) In welche', 'Lösung: Verkehrsleittechnik, Produktionsleittechnik, Prozess- und Verfahrenstechnik.'),
-    ('B) Wie unterscheiden', 'Lösung (ergänzt, LH 11.2.1–11.2.3, S. 209–211): ' + [x for t, x, s in B['WF45-48']['5'] if t == ERG][0][3:])],
- 'L53_Wiederholungsfragen_L49-52.pdf': [('1. A) Was ist', 'Lösung: Grafische Darstellung von Daten über einen Zeitraum.'),
+    ('B) Wie unterscheiden', 'Lösung (ergänzt, LH 11.2.1–11.2.3, S. 209–211): ' + [x for t, x, s in B['WH45-48']['5'] if t == ERG][0][3:])],
+ 'WH_L53_Wiederholungsfragen_L49-52.pdf': [('1. A) Was ist', 'Lösung: Grafische Darstellung von Daten über einen Zeitraum.'),
     ('B) Was sollte', 'Lösung: Nicht zu viele Kurven pro Trend, gute Beschriftung, evtl. Farben; nur aussagekräftige Daten aufzeichnen, Datenvolumen bei Langzeitaufzeichnung beachten.'),
-    ('2. Was macht', w('WF49-52', '2')),
-    ('Voll/Halbduplex', w('WF49-52', '3a')), ('Port-Mirroring', w('WF49-52', '3b')), ('Store-and-Forward', 'Lösung (ergänzt): Store-and-Forward: Der Switch empfängt das ganze Telegramm, prüft die Prüfsumme und leitet erst dann weiter (fehlerhafte Pakete werden verworfen, grössere Verzögerung). Cut-Through: leitet weiter, sobald die Zieladresse gelesen ist (sehr schnell, Fehler werden mit weitergeleitet; Prinzip der PROFINET-IRT-Switches).'),
-    ('Loop Protection', 'Lösung: Ein Switching-Loop entsteht, wenn zwei Ports desselben Switches direkt verbunden sind oder mehrere aktive Verbindungen zwischen zwei Switches bestehen. Ergänzt: Loop Protection erkennt solche Schleifen und schaltet den Port ab (kein Broadcast-Sturm).'), ('PoE-Port', w('WF49-52', '3e')), ('Autonegotiation', w('WF49-52', '3f')), ('Auto-crossover', w('WF49-52', '3g'))],
- 'L57_Wiederholungsfragen_L53-56a.pdf': [('1. Was ist AKS', w('WF53-56', '1')), ('2. Zählen', w('WF53-56', '2')), ('3. Erkläre', w('WF53-56', '3')),
+    ('2. Was macht', w('WH49-52', '2')),
+    ('Voll/Halbduplex', w('WH49-52', '3a')), ('Port-Mirroring', w('WH49-52', '3b')), ('Store-and-Forward', 'Lösung (ergänzt): Store-and-Forward: Der Switch empfängt das ganze Telegramm, prüft die Prüfsumme und leitet erst dann weiter (fehlerhafte Pakete werden verworfen, grössere Verzögerung). Cut-Through: leitet weiter, sobald die Zieladresse gelesen ist (sehr schnell, Fehler werden mit weitergeleitet; Prinzip der PROFINET-IRT-Switches).'),
+    ('Loop Protection', 'Lösung: Ein Switching-Loop entsteht, wenn zwei Ports desselben Switches direkt verbunden sind oder mehrere aktive Verbindungen zwischen zwei Switches bestehen. Ergänzt: Loop Protection erkennt solche Schleifen und schaltet den Port ab (kein Broadcast-Sturm).'), ('PoE-Port', w('WH49-52', '3e')), ('Autonegotiation', w('WH49-52', '3f')), ('Auto-crossover', w('WH49-52', '3g'))],
+ 'WH_L57_Wiederholungsfragen_L53-56a.pdf': [('1. Was ist AKS', w('WH53-56', '1')), ('2. Zählen', w('WH53-56', '2')), ('3. Erkläre', w('WH53-56', '3')),
     ('4. A) Was heisst', 'Lösung (ergänzt): OPC: ursprünglich «OLE for Process Control», heute «Open Platform Communications». OPC UA = OPC Unified Architecture.'),
-    ('B) Beschreiben', 'Lösung (ergänzt): ' + [x for t, x, s in B['WF53-56']['4'] if t == ERG][0].split(' B) ')[1]),
-    ('5. Wie kann', w('WF53-56', '5')), ('6. Was ist', w('WF53-56', '6'))],
+    ('B) Beschreiben', 'Lösung (ergänzt): ' + [x for t, x, s in B['WH53-56']['4'] if t == ERG][0].split(' B) ')[1]),
+    ('5. Wie kann', w('WH53-56', '5')), ('6. Was ist', w('WH53-56', '6'))],
 }
-WFSPEC['L13_Wiederholungsfragen_L09-12a.pdf'] = WFSPEC['L13_Wiederholungsfragen_L09-12.pdf']
+WFSPEC['WH_L13_Wiederholungsfragen_L09-12a.pdf'] = WFSPEC['WH_L13_Wiederholungsfragen_L09-12.pdf']
 
 
 def wiederholungsfragen():

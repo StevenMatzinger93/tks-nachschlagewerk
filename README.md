@@ -14,7 +14,7 @@ der Systemtechniker-Weiterbildung – gemacht für die Open-Book-Prüfung.
 </p>
 
 <p align="center">
-🔎 Volltextsuche über alles &nbsp;·&nbsp; 📘 Lehrheft originalgetreu &nbsp;·&nbsp; ✅ Lösungen direkt bei jeder Frage und Aufgabe &nbsp;·&nbsp; 💻 Windows-App oder HTML
+🔎 Volltextsuche über alles &nbsp;·&nbsp; 📘 Lehrheft originalgetreu &nbsp;·&nbsp; ✅ Lösungen bei jeder Frage und Aufgabe &nbsp;·&nbsp; 📝 Prüfungen LZK1–3 &nbsp;·&nbsp; 🧮 Rechner &nbsp;·&nbsp; 💻 Windows-App oder HTML
 </p>
 
 ---
@@ -65,14 +65,15 @@ Unter **Assets** liegt zusätzlich **`TKS_Nachschlagewerk.html`**. Diese Datei h
 - **Begriffe zusammen:** im gleichen *Absatz*, auf der gleichen *Seite* (Standard) oder im gleichen *Abschnitt*
 - **ganzes Wort:** `ip` findet dann nicht mehr *Prinzip*
 - **nur Titel:** sucht nur in Kapitel-, Abschnitts- und Fragetiteln
-- **Quellen:** jedes Dokument einzeln an-/abwählen, mit Trefferzahl. Knöpfe *Alle* und *Nur Lehrheft*
+- **Quellen:** jedes Dokument einzeln an-/abwählen, mit Trefferzahl, nach Kategorie gruppiert. Knöpfe *Alle*, *Nur Lehrheft* und je Kategorie (*Nur LZK*, *Nur WH*, *Nur AU* …)
 
 ### Die Trefferliste
 
 1. **Zusammenfassung** – wie viele Fundstellen auf wie vielen Seiten
-2. **Kapitel und Titel mit dem Begriff** – oft der schnellste Weg zur richtigen Stelle
-3. **Wo kommt es vor?** – Treffer pro Kapitel; Klick auf einen Balken grenzt auf dieses Kapitel ein
-4. **Fundstellen** – nach Dokument → Kapitel → Abschnitt gruppiert, mit Textausschnitt
+2. **Dokumente** – passt der Suchbegriff auf ein Dokument (z. B. `LZK1`, `Prüfung`, `WH13`), steht es zuoberst; Klick öffnet es
+3. **Kapitel und Titel mit dem Begriff** – oft der schnellste Weg zur richtigen Stelle
+4. **Wo kommt es vor?** – Treffer pro Kapitel; Klick auf einen Balken grenzt auf dieses Kapitel ein
+5. **Fundstellen** – nach Dokument → Kapitel → Abschnitt gruppiert, mit Textausschnitt
 
 Ein Klick auf einen Treffer springt zur Stelle; sie ist auf der Seite **gelb** bzw. **orange** markiert.
 
@@ -86,6 +87,7 @@ Ein Klick auf einen Treffer springt zur Stelle; sie ist auf der Seite **gelb** b
 
 ### Kopfleiste
 
+- **📖 Nachschlagen / 🧮 Rechner:** zwischen Suche und Rechner wechseln
 - **LH-Seite:** gedruckte Seitenzahl des Lehrhefts eingeben → Sprung dorthin
 - **− / + / Breite:** Zoom
 - **▲ / ▼:** durch die Treffer blättern
@@ -99,16 +101,20 @@ Bei **leerem Suchfeld** zeigt die linke Seite das **Inhaltsverzeichnis** des Leh
 
 ## 📚 Was ist drin?
 
-| Kürzel | Dokument | Lösungen |
-|---|---|---|
-| **LH** | Lehrheft Technische Kommunikationssysteme (sfb) | ✅ blau unter jeder Lernfrage · ✅ eigene Lösungsseite nach jeder praktischen Aufgabe |
-| **LÖS** | Lösungsheft: alles an einem Ort (Teil A Lehrheft-Fragen, B Wiederholungsfragen, C Aufgabenblätter, D praktische Aufgaben) | ✅ |
-| **WF…** | Wiederholungsfragen L05 – L57 | ✅ im Feld unter jeder Frage |
-| **A-L10, A-L16** | Aufgabenblätter ST-Programmierung (Flanken, CASE, FB, Loop, Taskzeit, Lauflicht) | ✅ Hinweis bei jeder Aufgabe + Lösungsseiten mit Code |
-| **A-L18, A-L33** | Aufgabenblätter MAC/IP/Subnetz und PROFIdrive-Applikationsklassen | ✅ direkt auf dem Blatt |
-| **WS** | Netzwerkanalyse mit Wireshark (Kap. 5.7) inkl. Lernaufgabe | ✅ Lösungsseite am Schluss |
-| **CODE-L42** | Programmcode openTCPcom (Lösung zur praktischen Aufgabe 10.4) | – |
-| **P3** | Prüfung 3 (Vorlage, rekonstruiert) mit allen 13 Aufgaben | ✅ |
+Jede Datei hat ein **Kürzel**, das ihre Kategorie zeigt. Nach dem Kürzel kann man auch suchen (z. B. `LZK2`).
+
+| Kategorie | Kürzel | Dokument | Lösungen |
+|---|---|---|---|
+| **LH** Lehrheft | **LH** | Lehrheft Technische Kommunikationssysteme (sfb) | ✅ blau unter jeder Lernfrage · ✅ eigene Lösungsseite nach jeder praktischen Aufgabe |
+| **LÖS** Lösungsheft | **LÖS** | alles an einem Ort: Teil A Lehrheft-Fragen, B Wiederholungsfragen, C Aufgabenblätter, D praktische Aufgaben | ✅ |
+| **LZK** Prüfungen | **LZK1** | Prüfung 1: Einführung, OSI, Übertragungstechnik, PROFIdrive, Ethernet, IP (15 Aufgaben, 33 Pkt.) | ✅ Musterlösung |
+| | **LZK2** | Prüfung 2: TCP/IP, Ethernet in der Automation, PROFINET, PROFIdrive, CPU-CPU (16 Aufgaben, 36 Pkt.) | ✅ Musterlösung |
+| | **LZK3** | Prüfung 3 (Vorlage): Leitsysteme, offene TCP, OPC, Web-Technologie, NAT/VPN (13 Aufgaben, 27 Pkt.) | ✅ Musterlösung |
+| **WH** Wiederholungsfragen | **WH1-4 … WH53-56** | Wiederholungsfragen L05 – L57 | ✅ im Feld unter jeder Frage |
+| **AU** Aufgabenblätter | **AU-L10, AU-L16** | ST-Programmierung (Flanken, CASE, FB, Loop, Taskzeit, Lauflicht) | ✅ Hinweis bei jeder Aufgabe + Lösungsseiten mit Code |
+| | **AU-L18, AU-L33** | MAC/IP/Subnetz und PROFIdrive-Applikationsklassen | ✅ direkt auf dem Blatt |
+| **UL** Unterlagen | **UL-WS** | Netzwerkanalyse mit Wireshark (Kap. 5.7) inkl. Lernaufgabe | ✅ Lösungsseite am Schluss |
+| **CODE** Programmcode | **CODE-L42** | openTCPcom (Lösung zur praktischen Aufgabe 10.4) | – |
 
 ![Lösungen direkt bei den Fragen](docs/screenshot_loesungen.jpg)
 
@@ -121,11 +127,11 @@ Bei **leerem Suchfeld** zeigt die linke Seite das **Inhaltsverzeichnis** des Leh
 | Wiederholungsfragen | alle 14 Blätter L05 – L57, 64 Fragen |
 | Aufgabenblätter | L10 (4), L16 (5), L18 (2 mit 7 Teilfragen), L33 (3) |
 | Wireshark-Lernaufgabe | beide Teile |
-| Prüfung 3 (Vorlage) | alle 13 Aufgaben |
+| Prüfungen LZK1, LZK2, LZK3 | alle 44 Aufgaben mit Musterlösung |
 
 Kapitel 13 (MQTT) und 14 (Web-Technologie) haben im Lehrheft keine Lernfragen, nur die praktischen Aufgaben 13.2, 14.3 und 14.5 – diese sind gelöst.
 
-**Herkunft der Lösungen:** Jede Antwort ist markiert – **LH-Lösung** (aus dem Lehrheft, Kap. 16), **WF-Antwort** (Antwortblatt) oder **Ergänzt** bzw. **Lösungsvorschlag** (zusätzlich erarbeitet). Die Lösungsvorschläge zu den Aufgabenblättern und praktischen Aufgaben stammen nicht aus dem Lehrmittel: bitte vor der Prüfung kurz gegenprüfen. Die vollständige Liste der Dokumente steht in [`quellen/dokumente.json`](quellen/dokumente.json), die Änderungen pro Version im [CHANGELOG](CHANGELOG.md).
+**Herkunft der Lösungen:** Jede Antwort ist markiert – **LH-Lösung** (aus dem Lehrheft, Kap. 16), **WH-Antwort** (Antwortblatt) oder **Ergänzt** bzw. **Lösungsvorschlag** (zusätzlich erarbeitet). Die Lösungsvorschläge zu den Aufgabenblättern und praktischen Aufgaben stammen nicht aus dem Lehrmittel: bitte vor der Prüfung kurz gegenprüfen. Die vollständige Liste der Dokumente steht in [`quellen/dokumente.json`](quellen/dokumente.json), die Änderungen pro Version im [CHANGELOG](CHANGELOG.md).
 
 ### Grenzen
 
@@ -134,11 +140,34 @@ Kapitel 13 (MQTT) und 14 (Web-Technologie) haben im Lehrheft keine Lernfragen, n
 
 ---
 
+## 🧮 Rechner
+
+Oben im Reiter **«🧮 Rechner»** sind die Rechnungen aus dem Lehrheft fertig vorbereitet. Ergebnisse erscheinen beim Tippen, mit Rechenweg und Verweis auf den Lehrheft-Abschnitt.
+
+![Rechner](docs/screenshot_rechner.jpg)
+
+| Rechner | Was er rechnet | Lehrheft |
+|---|---|---|
+| IP-Adresse & Subnetz | Netzadresse, Broadcast, Host-Bereich, Anzahl Hosts, Maske ↔ Präfix, Klasse, privat/öffentlich, Binärdarstellung mit UND; Ziel-IP im gleichen Netz? | 5.3.6 – 5.4 |
+| Range → Präfix | z. B. 192.168.1.96 – 192.168.1.111 → 192.168.1.96/28, mit Lösungsweg | 5.3.7 |
+| Subnetze bilden | Netz nach Anzahl Subnetze oder Hosts aufteilen, Liste aller Subnetze | 5.4 |
+| MAC-Adresse | Hersteller-ID / Adapter-ID, Bit 40 (Unicast/Multicast) und Bit 41 (global/lokal), Broadcast | 5.2.2 |
+| Zahlensysteme | Dezimal ↔ 16#Hex ↔ 2#Binär, 8/16/32 Bit, mit Vorzeichen (INT) | – |
+| Übertragungszeit | T<sub>Bit</sub>, T<sub>Byte</sub>, Dauer eines Telegramms (Ethernet-Overhead 26 Byte) | 2.2.5, 5.2.1 |
+| Effizienz | Nutzdaten / gesendete Daten (Ethernet + IP + TCP, Applikation, Quittung) | 6.1 |
+| Buszykluszeit | Übertragung + Verarbeitung bei 10 / 100 / 1000 Mbit/s | 6.1 |
+| Frequenz ↔ Wellenlänge | λ = c / f, kritische Leitungslänge λ/7, Frequenzband | 2.3.4, 2.5 |
+| PROFIdrive Drehzahl | % ↔ Sollwert (16384 = 16#4000 = 100 %), Drehrichtung, 1/min | 8.5 |
+| PROFIdrive STW1 | Steuerwort per Häkchen zusammenstellen; EIN, AUS1–3, Quittieren als Knopf | 8.5.1 |
+| PROFIdrive ZSW1 | Zustandswort eingeben → Bedeutung jedes Bits und aktueller Zustand | 8.5.2/8.5.3 |
+
+---
+
 ## 🔄 Neue Version?
 
 Das Nachschlagewerk prüft beim Start (falls Internet vorhanden), ob es eine neuere Version gibt. Wenn ja, erscheint **oben ein oranger Hinweis «Neue Version … ist verfügbar»** mit dem Knopf **«Jetzt herunterladen»**.
 
-> **Wichtig:** Die exe aktualisiert sich **nicht von selbst**. Lade die neue exe herunter und ersetze damit die alte – sonst siehst du weiterhin den alten Stand. Welche Version du gerade offen hast, steht oben links neben dem Titel (z. B. *v1.4.0*).
+> **Wichtig:** Die exe aktualisiert sich **nicht von selbst**. Lade die neue exe herunter und ersetze damit die alte – sonst siehst du weiterhin den alten Stand. Welche Version du gerade offen hast, steht oben links neben dem Titel (z. B. *v1.5.0*).
 
 Alle Versionen mit Änderungen: **[Releases](../../releases)**
 

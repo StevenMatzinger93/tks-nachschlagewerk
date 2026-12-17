@@ -31,6 +31,9 @@ details.src summary{cursor:pointer;font-size:13px;font-weight:600}
 .srcl label{display:flex;gap:6px;align-items:flex-start}
 .srcl .n{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
 .srcl .k{color:var(--acc);font-weight:600;font-size:11px}
+.srcl .kat{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin-top:6px}
+details.src .btns{display:flex;flex-wrap:wrap;gap:4px}
+.toc h4{margin:10px 0 2px;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
 .btns{display:flex;gap:6px;margin:4px 0}
 .btns button,.chip{font-size:12px;padding:2px 8px;border:1px solid #bbb;background:#fff;border-radius:12px;cursor:pointer}
 .chip{background:#fff3e8;border-color:var(--acc);color:var(--acc);display:inline-block;margin:4px 0}
@@ -83,6 +86,7 @@ mark{background:#ffe066;padding:0 1px;border-radius:2px}
 <div id="app">
 <header>
   <div class="brand" title="Stand __STAND__ · __REPO__">__TITEL__ <span style="font-weight:400;opacity:.7;font-size:12px">v__VERSION__</span></div>
+  <div class="grp tabs"><button id="tabN" class="on" title="Lehrheft und Unterlagen durchsuchen">📖 Nachschlagen</button><button id="tabR" title="Rechner für IP, Subnetze, MAC, Übertragungszeit, PROFIdrive …">🧮 Rechner</button></div>
   <div class="pos" id="pos">–</div>
   <div class="grp">LH-Seite <input id="goto" type="text" inputmode="numeric" title="Gedruckte Seitenzahl im Lehrheft, Enter"><button id="gobtn">Los</button></div>
   <div class="grp"><button id="zo" title="Verkleinern">−</button><span id="zv">100%</span><button id="zi" title="Vergrössern">+</button><button id="zf" title="An Breite anpassen">Breite</button></div>
@@ -102,13 +106,14 @@ mark{background:#ffe066;padding:0 1px;border-radius:2px}
     <div class="hint">Mehrere Wörter = alle müssen vorkommen · "genaue Wortfolge" · -Begriff schliesst aus · Wortteile werden gefunden · Tippfehler werden toleriert · Text in Bildern wird mitgesucht · Enter / Shift+Enter = nächster / vorheriger Treffer · Ctrl+F oder / = Suchfeld</div>
   </div>
   <details class="src" id="srcd"><summary>Quellen <span id="srcinfo"></span></summary>
-    <div class="btns"><button id="sall">Alle</button><button id="slh">Nur Lehrheft</button></div>
+    <div class="btns" id="sbtns"><button id="sall">Alle</button><button id="slh">Nur Lehrheft</button></div>
     <div class="srcl" id="srcl"></div>
   </details>
   <div id="chf"></div>
   <div id="res"></div>
 </aside>
 <main id="viewer"></main>
+__RECHNER__
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script id="imgs" type="application/json">__IMGS__</script>
@@ -254,6 +259,9 @@ function renderResults(pos,tl,res,docCount,ww){
   const nPages=new Set(HITS.map(x=>x.g)).size;
   h+=`<div class="sum">${HITS.length} Fundstelle${HITS.length===1?'':'n'} auf ${nPages} Seite${nPages===1?'':'n'}</div>`;
   FZ.forEach(z=>{h+=`<div class="fz">Kein Treffer für «${esc(z.t)}» – ähnlich geschrieben gefunden: <b>${z.alts.map(esc).join(', ')}</b></div>`});
+  // Dokumente (Kürzel, Name, Kategorie)
+  const dm=docs.map((d,i)=>i).filter(i=>{const f=fold(docs[i].k+' '+docs[i].n+' '+(docs[i].kat||'')+' '+katName(docs[i].kat));return pos.length&&pos.every(p=>f.includes(p))});
+  if(dm.length){h+=`<h3>Dokumente</h3><div class="tl">`;dm.forEach(i=>{h+=`<a data-doc="${i}"><span class="pg">${docs[i].pages.length} S.</span><b style="color:var(--acc);font-size:11px">${esc(docs[i].k)}</b> ${hlTitle(docs[i].n,pos,false)}</a>`});h+='</div>'}
   // titles
   h+=`<h3>Kapitel und Titel mit dem Begriff</h3>`;
   if(tl.length){h+='<div class="tl">';tl.slice(0,60).forEach((t,k)=>{h+=`<a data-t="${titles.indexOf(t)}"><span class="pg">${esc(pgLab(t.d,t.p))}</span>${docs[t.d].kind!=='lh'?'<b style="color:var(--acc);font-size:11px">'+esc(docs[t.d].k)+'</b> ':''}${hlTitle(t.t,pos,ww)}</a>`});if(tl.length>60)h+=`<div class="empty">… ${tl.length-60} weitere</div>`;h+='</div>'}
@@ -281,7 +289,8 @@ function renderResults(pos,tl,res,docCount,ww){
   bindRes();
 }
 function bindRes(){const R=$('res');
-  R.querySelectorAll('.tl a').forEach(a=>a.onclick=()=>{const t=titles[+a.dataset.t];const p=docs[t.d].pages[t.p];gotoPage(p.g,t.y?ptToU(t.y):null,true)});
+  R.querySelectorAll('.tl a[data-doc]').forEach(a=>a.onclick=()=>gotoPage(docs[+a.dataset.doc].g0,null,true));
+  R.querySelectorAll('.tl a[data-t]').forEach(a=>a.onclick=()=>{const t=titles[+a.dataset.t];const p=docs[t.d].pages[t.p];gotoPage(p.g,t.y?ptToU(t.y):null,true)});
   R.querySelectorAll('.hit').forEach(e=>e.onclick=()=>goHit(+e.dataset.h));
   R.querySelectorAll('.bar').forEach(e=>e.onclick=()=>{chFilter=e.dataset.ch==='null'?'null':e.dataset.ch;renderChip();runSearch()});
 }
@@ -294,7 +303,7 @@ function renderEmpty(){let h='<h3>Inhaltsverzeichnis Lehrheft</h3><div class="to
     else h+=`<a class="l${Math.min(s.lvl,3)===3&&s.lvl!==9?3:s.lvl===9?9:2}" data-s="${i}"><span class="pg">${esc(docs[0].pages[s.p].l)}</span>${s.num?'<span class="num">'+esc(s.num)+'</span>':''}${esc(s.t)}</a>`});
   if(openD)h+='</details>';
   h+='</div><h3>Weitere Unterlagen</h3><div class="toc">';
-  docs.forEach((d,di)=>{if(!di)return;h+=`<details><summary><span class="num">${esc(d.k)}</span>${esc(d.n)}</summary><a class="l2" data-d="${di}"><i>${esc(d.ch||'')}</i></a>`;
+  let lastK=null;docs.forEach((d,di)=>{if(!di)return;if(d.kat!==lastK){h+=`<h4>${esc(katName(d.kat))}</h4>`;lastK=d.kat}h+=`<details><summary><span class="num">${esc(d.k)}</span>${esc(d.n)}</summary><a class="l2" data-d="${di}"><i>${esc(d.ch||'')}</i></a>`;
     (pageSecs[di]||[]).forEach(i=>{const s=secs[i];h+=`<a class="${s.task?'l3':'l2'}" data-s="${i}"><span class="pg">${s.p+1}</span>${s.num?'<span class="num">'+esc(s.num)+'</span>':''}${esc(s.t)}</a>`});h+='</details>'});
   h+='</div>';$('res').innerHTML=h;
   $('res').querySelectorAll('summary').forEach(sm=>sm.addEventListener('dblclick',()=>{}));
@@ -303,7 +312,10 @@ function renderEmpty(){let h='<h3>Inhaltsverzeichnis Lehrheft</h3><div class="to
   $('res').querySelectorAll('.toc summary').forEach(sm=>sm.addEventListener('click',()=>{const a=sm.parentElement.querySelector('a[data-s]');if(a&&!sm.parentElement.open){a.click()}}));
 }
 // ---------- sources
-function buildSrc(){let h='';docs.forEach((d,i)=>{h+=`<label><input type="checkbox" data-d="${i}" checked><span><span class="k">${esc(d.k)}</span> ${esc(d.n)}</span><span class="n" id="sc${i}"></span></label>`});$('srcl').innerHTML=h;
+const KATN={LH:'Lehrheft',LÖS:'Lösungsheft',LZK:'Prüfungen (LZK)',AU:'Aufgabenblätter (AU)',WH:'Wiederholungsfragen (WH)',UL:'Unterlagen (UL)',CODE:'Programmcode (CODE)'};
+const katName=k=>KATN[k]||k||'Weitere';
+function buildSrc(){let h='',last=null;docs.forEach((d,i)=>{if(d.kat!==last){h+=`<div class="kat">${esc(katName(d.kat))}</div>`;last=d.kat}h+=`<label><input type="checkbox" data-d="${i}" checked><span><span class="k">${esc(d.k)}</span> ${esc(d.n)}</span><span class="n" id="sc${i}"></span></label>`});$('srcl').innerHTML=h;
+  const kats=[...new Set(docs.map(d=>d.kat))].filter(k=>k&&k!=='LH');kats.forEach(k=>{const b=document.createElement('button');b.textContent='Nur '+k;b.title=katName(k);b.onclick=()=>setSrc(i=>docs[i].kat===k);$('sbtns').appendChild(b)});
   $('srcl').querySelectorAll('input').forEach(c=>c.onchange=()=>{const d=+c.dataset.d;c.checked?activeDocs.add(d):activeDocs.delete(d);runSearch()});
   $('sall').onclick=()=>setSrc(()=>true);$('slh').onclick=()=>setSrc(i=>i===0)}
 function setSrc(fn){activeDocs=new Set();$('srcl').querySelectorAll('input').forEach(c=>{const d=+c.dataset.d;c.checked=fn(d);if(c.checked)activeDocs.add(d)});runSearch()}

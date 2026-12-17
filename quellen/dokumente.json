@@ -6,150 +6,188 @@
   "inhaltsverzeichnis_bis_seite": 14,
   "dokumente": [
     {
-      "datei": "00_Lehrheft_TKS.pdf",
+      "datei": "LH_Lehrheft_TKS.pdf",
       "name": "Lehrheft Technische Kommunikationssysteme · mit Lösungen",
       "kuerzel": "LH",
-      "art": "lh"
+      "art": "lh",
+      "kategorie": "LH"
     },
     {
-      "datei": "01_Loesungsheft_TKS.pdf",
+      "datei": "LOES_Loesungsheft_TKS.pdf",
       "name": "Lösungsheft – alle Fragen, Aufgabenblätter und praktischen Aufgaben",
       "kuerzel": "LÖS",
-      "art": "loes"
+      "art": "loes",
+      "kategorie": "LÖS"
     },
     {
-      "datei": "L05_Wiederholungsfragen_L01-04.pdf",
+      "datei": "LZK1_Pruefung_1_Loesungen.pdf",
+      "name": "Prüfung 1 mit Musterlösung (Einführung, OSI, Übertragungstechnik, Ethernet, IP)",
+      "kuerzel": "LZK1",
+      "art": "auf",
+      "kategorie": "LZK"
+    },
+    {
+      "datei": "LZK2_Pruefung_2_Loesungen.pdf",
+      "name": "Prüfung 2 mit Musterlösung (TCP/IP, PROFINET, PROFIdrive, CPU-CPU)",
+      "kuerzel": "LZK2",
+      "art": "auf",
+      "kategorie": "LZK"
+    },
+    {
+      "datei": "LZK3_Pruefung_3_Loesungen.pdf",
+      "name": "Prüfung 3 mit Musterlösung (Vorlage: Leitsysteme, offene TCP, OPC, Web-Technologie)",
+      "kuerzel": "LZK3",
+      "art": "auf",
+      "kategorie": "LZK"
+    },
+    {
+      "datei": "WH_L05_Wiederholungsfragen_L01-04.pdf",
       "name": "Wiederholungsfragen Lektion 1–4 (L05)",
-      "kuerzel": "WF1-4",
-      "art": "wf"
+      "kuerzel": "WH1-4",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L09_Wiederholungsfragen_L05-08.pdf",
+      "datei": "WH_L09_Wiederholungsfragen_L05-08.pdf",
       "name": "Wiederholungsfragen Lektion 5–8 (L09)",
-      "kuerzel": "WF5-8",
-      "art": "wf"
+      "kuerzel": "WH5-8",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L10_Aufgaben.pdf",
-      "name": "Aufgaben L10 – Flanken, CASE, FB (ST) · mit Lösungen",
-      "kuerzel": "A-L10",
-      "art": "auf"
-    },
-    {
-      "datei": "L13_Wiederholungsfragen_L09-12.pdf",
+      "datei": "WH_L13_Wiederholungsfragen_L09-12.pdf",
       "name": "Wiederholungsfragen Lektion 9–12 (L13)",
-      "kuerzel": "WF9-12",
-      "art": "wf"
+      "kuerzel": "WH9-12",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L13_Wiederholungsfragen_L09-12a.pdf",
+      "datei": "WH_L13_Wiederholungsfragen_L09-12a.pdf",
       "name": "Wiederholungsfragen Lektion 9–12, Variante a (L13)",
-      "kuerzel": "WF9-12a",
-      "art": "wf"
+      "kuerzel": "WH9-12a",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L16_Aufgaben.pdf",
-      "name": "Aufgaben L16 – Loop, Taskzeit, FirstScan, Lauflicht (ST) · mit Lösungen",
-      "kuerzel": "A-L16",
-      "art": "auf"
-    },
-    {
-      "datei": "L17_Wiederholungsfragen_L13-16.pdf",
+      "datei": "WH_L17_Wiederholungsfragen_L13-16.pdf",
       "name": "Wiederholungsfragen Lektion 13–16 (L17)",
-      "kuerzel": "WF13-16",
-      "art": "wf"
+      "kuerzel": "WH13-16",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L18_Aufgaben.pdf",
-      "name": "Aufgaben L18 – MAC/IP-Adresse, Subnetz · mit Lösungen",
-      "kuerzel": "A-L18",
-      "art": "auf"
-    },
-    {
-      "datei": "L21_Netzwerkanalyse_Wireshark.pdf",
-      "name": "Netzwerkanalyse mit Wireshark (Kap. 5.7, L21) · mit Lösungen",
-      "kuerzel": "WS",
-      "art": "ws",
-      "kapitel": "5"
-    },
-    {
-      "datei": "L21_Wiederholungsfragen_L17-20.pdf",
+      "datei": "WH_L21_Wiederholungsfragen_L17-20.pdf",
       "name": "Wiederholungsfragen Lektion 17–20 (L21)",
-      "kuerzel": "WF17-20",
-      "art": "wf"
+      "kuerzel": "WH17-20",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L25_Wiederholungsfragen_L21-24.pdf",
+      "datei": "WH_L25_Wiederholungsfragen_L21-24.pdf",
       "name": "Wiederholungsfragen Lektion 21–24 (L25)",
-      "kuerzel": "WF21-24",
-      "art": "wf"
+      "kuerzel": "WH21-24",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L29_Wiederholungsfragen_L25-28.pdf",
+      "datei": "WH_L29_Wiederholungsfragen_L25-28.pdf",
       "name": "Wiederholungsfragen Lektion 25–28 (L29)",
-      "kuerzel": "WF25-28",
-      "art": "wf"
+      "kuerzel": "WH25-28",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L33_Wiederholungsfragen_L29-32.pdf",
+      "datei": "WH_L33_Wiederholungsfragen_L29-32.pdf",
       "name": "Wiederholungsfragen Lektion 29–32 (L33)",
-      "kuerzel": "WF29-32",
-      "art": "wf"
+      "kuerzel": "WH29-32",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L33_Aufgaben.pdf",
-      "name": "Aufgaben L33 – PROFIdrive Applikationsklassen · mit Lösungen",
-      "kuerzel": "A-L33",
-      "art": "auf"
-    },
-    {
-      "datei": "L37_Wiederholungsfragen_L33-36.pdf",
+      "datei": "WH_L37_Wiederholungsfragen_L33-36.pdf",
       "name": "Wiederholungsfragen Lektion 33–36 (L37)",
-      "kuerzel": "WF33-36",
-      "art": "wf"
+      "kuerzel": "WH33-36",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L41_Wiederholungsfragen_L37-40.pdf",
+      "datei": "WH_L41_Wiederholungsfragen_L37-40.pdf",
       "name": "Wiederholungsfragen Lektion 37–40 (L41)",
-      "kuerzel": "WF37-40",
-      "art": "wf"
+      "kuerzel": "WH37-40",
+      "art": "wf",
+      "kategorie": "WH"
     },
     {
-      "datei": "L42_Code_OpenTCPcom.pdf",
+      "datei": "WH_L45_Wiederholungsfragen_L41-44.pdf",
+      "name": "Wiederholungsfragen Lektion 41–44 (L45)",
+      "kuerzel": "WH41-44",
+      "art": "wf",
+      "kategorie": "WH"
+    },
+    {
+      "datei": "WH_L49_Wiederholungsfragen_L45-48.pdf",
+      "name": "Wiederholungsfragen Lektion 45–48 (L49)",
+      "kuerzel": "WH45-48",
+      "art": "wf",
+      "kategorie": "WH"
+    },
+    {
+      "datei": "WH_L53_Wiederholungsfragen_L49-52.pdf",
+      "name": "Wiederholungsfragen Lektion 49–52 (L53)",
+      "kuerzel": "WH49-52",
+      "art": "wf",
+      "kategorie": "WH"
+    },
+    {
+      "datei": "WH_L57_Wiederholungsfragen_L53-56a.pdf",
+      "name": "Wiederholungsfragen Lektion 53–56, nur Fragen (L57)",
+      "kuerzel": "WH53-56",
+      "art": "wf",
+      "kategorie": "WH"
+    },
+    {
+      "datei": "AU_L10_Aufgaben.pdf",
+      "name": "Aufgaben L10 – Flanken, CASE, FB (ST) · mit Lösungen",
+      "kuerzel": "AU-L10",
+      "art": "auf",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L16_Aufgaben.pdf",
+      "name": "Aufgaben L16 – Loop, Taskzeit, FirstScan, Lauflicht (ST) · mit Lösungen",
+      "kuerzel": "AU-L16",
+      "art": "auf",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L18_Aufgaben.pdf",
+      "name": "Aufgaben L18 – MAC/IP-Adresse, Subnetz · mit Lösungen",
+      "kuerzel": "AU-L18",
+      "art": "auf",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L33_Aufgaben.pdf",
+      "name": "Aufgaben L33 – PROFIdrive Applikationsklassen · mit Lösungen",
+      "kuerzel": "AU-L33",
+      "art": "auf",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "UL_L21_Netzwerkanalyse_Wireshark.pdf",
+      "name": "Netzwerkanalyse mit Wireshark (Kap. 5.7, L21) · mit Lösungen",
+      "kuerzel": "UL-WS",
+      "art": "ws",
+      "kapitel": "5",
+      "kategorie": "UL"
+    },
+    {
+      "datei": "CODE_L42_OpenTCPcom.pdf",
       "name": "Code openTCPcom – offene TCP-Kommunikation (L42)",
       "kuerzel": "CODE-L42",
       "art": "code",
-      "kapitel": "10"
-    },
-    {
-      "datei": "L45_Wiederholungsfragen_L41-44.pdf",
-      "name": "Wiederholungsfragen Lektion 41–44 (L45)",
-      "kuerzel": "WF41-44",
-      "art": "wf"
-    },
-    {
-      "datei": "L49_Wiederholungsfragen_L45-48.pdf",
-      "name": "Wiederholungsfragen Lektion 45–48 (L49)",
-      "kuerzel": "WF45-48",
-      "art": "wf"
-    },
-    {
-      "datei": "L53_Wiederholungsfragen_L49-52.pdf",
-      "name": "Wiederholungsfragen Lektion 49–52 (L53)",
-      "kuerzel": "WF49-52",
-      "art": "wf"
-    },
-    {
-      "datei": "L57_Wiederholungsfragen_L53-56a.pdf",
-      "name": "Wiederholungsfragen Lektion 53–56, nur Fragen (L57)",
-      "kuerzel": "WF53-56",
-      "art": "wf"
-    },
-    {
-      "datei": "P3_Pruefung_3_Loesungen.pdf",
-      "name": "Prüfung 3 mit Lösungen (Vorlage, rekonstruiert)",
-      "kuerzel": "P3",
-      "art": "auf"
+      "kapitel": "10",
+      "kategorie": "CODE"
     }
   ]
 }

@@ -1,0 +1,262 @@
+<!-- Reiter «Rechner»: wird von bauen.py anstelle von __RECHNER__ in template.html eingesetzt -->
+<style>
+#app.calc aside,#app.calc #viewer{display:none}
+#rechner{display:none;grid-column:1/3;overflow:auto;background:#f4f3f1;padding:14px 18px 60px}
+#app.calc #rechner{display:block}
+header .tabs{display:flex;gap:4px}
+header .tabs button{font-weight:600}
+header .tabs button.on{background:#c2410c;border-color:#c2410c}
+#app.calc header .grp:not(.tabs){display:none}
+.rk-intro{max-width:1400px;margin:0 auto 10px;color:#444;font-size:13px}
+.rk-nav{max-width:1400px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px}
+.rk-nav a{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 10px;cursor:pointer;color:#333;text-decoration:none}
+.rk-nav a:hover{border-color:var(--acc);color:var(--acc)}
+.rk-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;align-items:start}
+.rk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.rk h3{margin:0 0 2px;font-size:15px}
+.rk .lh{font-size:11.5px;color:var(--mut);margin-bottom:8px}
+.rk .lh b{color:var(--acc);font-weight:600}
+.rk .in{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin-bottom:8px;font-size:13px}
+.rk .in input,.rk .in select{padding:5px 7px;border:1px solid #bbb;border-radius:5px;font-size:14px;width:100%;font-family:inherit}
+.rk .in input:focus{outline:2px solid #fdba74;border-color:var(--acc)}
+.rk table{border-collapse:collapse;width:100%;font-size:13px}
+.rk td,.rk th{padding:3px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.rk th{color:var(--mut);font-weight:500;white-space:nowrap;width:1%}
+.rk td{font-variant-numeric:tabular-nums}
+.rk .mono{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;letter-spacing:.2px}
+.rk .net{color:#c2410c;font-weight:700}.rk .host{color:#1d4ed8}
+.rk .err{color:#b91c1c;font-size:13px;margin:4px 0}
+.rk .ok{color:#15803d;font-weight:600}
+.rk .note{font-size:12px;color:#555;margin-top:6px}
+.rk .btnrow{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+.rk .btnrow button{font-size:12px;padding:3px 8px;border:1px solid #bbb;background:#f7f7f7;border-radius:5px;cursor:pointer}
+.rk .btnrow button:hover{border-color:var(--acc);color:var(--acc)}
+.rk .bits{display:grid;grid-template-columns:repeat(2,1fr);gap:1px 10px;font-size:12.5px}
+.rk .bits label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.rk .bits .on{font-weight:600}
+.rk .steps{font-size:12.5px;background:#f8fafc;border-left:3px solid #94a3b8;padding:5px 8px;margin-top:6px}
+.rk .steps div{margin:1px 0}
+.rk .list{max-height:240px;overflow:auto;margin-top:6px}
+</style>
+<section id="rechner">
+  <div class="rk-intro"><b>Rechner</b> für die Rechnungen aus dem Lehrheft. Alles läuft offline; die Ergebnisse aktualisieren sich beim Tippen. Die Verweise <b style="color:#c2410c">LH …</b> zeigen, wo die Grundlagen im Lehrheft stehen.</div>
+  <div class="rk-nav" id="rknav"></div>
+  <div class="rk-grid">
+
+  <div class="rk" id="rk-ip"><h3>IP-Adresse &amp; Subnetz</h3><div class="lh"><b>LH 5.3.6–5.4</b> Netz- und Hostanteil, Subnetzmaske (UND-Verknüpfung), Broadcast</div>
+    <div class="in"><label>IP-Adresse</label><input id="ip_a" value="192.168.10.1/27" placeholder="192.168.1.25 oder 192.168.1.25/24">
+      <label>Maske / Präfix</label><input id="ip_m" placeholder="leer = aus /Präfix · z. B. 255.255.255.0 oder 24">
+      <label>Ziel-IP (optional)</label><input id="ip_z" placeholder="liegt sie im gleichen Netz?"></div>
+    <div id="ip_out"></div></div>
+
+  <div class="rk" id="rk-range"><h3>Range-Notation → Präfix-Notation</h3><div class="lh"><b>LH 5.3.7</b> Angabe des IP-Adressbereichs (Range- und Präfix-Notation)</div>
+    <div class="in"><label>Tiefste Adresse</label><input id="rg_a" value="192.168.1.96"><label>Höchste Adresse</label><input id="rg_b" value="192.168.1.111"></div>
+    <div id="rg_out"></div></div>
+
+  <div class="rk" id="rk-sub"><h3>Subnetze bilden</h3><div class="lh"><b>LH 5.4</b> Bildung von Subnetzen</div>
+    <div class="in"><label>Netz</label><input id="sb_n" value="192.168.1.0/24">
+      <label>Aufteilen nach</label><select id="sb_t"><option value="n">Anzahl Subnetze</option><option value="h">Hosts pro Subnetz</option></select>
+      <label>Anzahl</label><input id="sb_v" value="4" inputmode="numeric"></div>
+    <div id="sb_out"></div></div>
+
+  <div class="rk" id="rk-mac"><h3>MAC-Adresse</h3><div class="lh"><b>LH 5.2.2</b> Aufbau der MAC-Adresse: Hersteller- und Adapter-Identifikation, Bits 41/40</div>
+    <div class="in"><label>MAC-Adresse</label><input id="mac_a" value="00-1B-1B-12-34-56" placeholder="00:1B:1B:12:34:56"></div>
+    <div id="mac_out"></div></div>
+
+  <div class="rk" id="rk-zahl"><h3>Zahlensysteme</h3><div class="lh">Dezimal · Hexadezimal (16#…) · Binär (2#…) · auch für Steuerwort, Masken, Oktette</div>
+    <div class="in"><label>Zahl</label><input id="zs_a" value="16#047F" placeholder="1151, 16#47F, 0x47F, 2#0100_0111_1111">
+      <label>Breite</label><select id="zs_w"><option value="8">8 Bit (BYTE)</option><option value="16" selected>16 Bit (WORD/INT)</option><option value="32">32 Bit (DWORD/DINT)</option></select></div>
+    <div id="zs_out"></div></div>
+
+  <div class="rk" id="rk-zeit"><h3>Übertragungszeit eines Telegramms</h3><div class="lh"><b>LH 2.2.5 Aufgabe 3</b> T<sub>Bit</sub> = 1/Bitrate, T<sub>Byte</sub> = 8·T<sub>Bit</sub> · <b>LH 5.2.1</b> Ethernet-Rahmen</div>
+    <div class="in"><label>Nutzdaten [Byte]</label><input id="tz_n" value="512" inputmode="numeric">
+      <label>Overhead [Byte]</label><input id="tz_o" value="26" inputmode="numeric" title="Ethernet: Präambel 7 + SFD 1 + Ziel 6 + Quelle 6 + Länge 2 + Prüfsumme 4 = 26 Byte">
+      <label>Bitrate</label><select id="tz_r"><option value="10e6">10 Mbit/s</option><option value="100e6" selected>100 Mbit/s</option><option value="1e9">1 Gbit/s</option><option value="12e6">12 Mbit/s (PROFIBUS)</option><option value="x">eigene …</option></select>
+      <label>eigene Bitrate [bit/s]</label><input id="tz_x" placeholder="z. B. 1.5e6" disabled>
+      <label>Mindestgrösse</label><label style="font-size:12.5px"><input type="checkbox" id="tz_p" style="width:auto"> Nutzdaten auf 46 Byte auffüllen (Ethernet)</label></div>
+    <div id="tz_out"></div></div>
+
+  <div class="rk" id="rk-eff"><h3>Effizienz einer Übertragung</h3><div class="lh"><b>LH 6.1</b> Effizienz = Nutzdaten / Gesamtdaten · 100 % (Beispiel 1400 Byte → 90 %, 1 Byte → 0.64 %)</div>
+    <div class="in"><label>Nutzdaten [Byte]</label><input id="ef_n" value="2" inputmode="numeric">
+      <label>Ethernet + IP + TCP [Byte]</label><input id="ef_p" value="72" inputmode="numeric">
+      <label>Applikations-Header [Byte]</label><input id="ef_a" value="10" inputmode="numeric">
+      <label>Quittung Empfänger [Byte]</label><input id="ef_q" value="73" inputmode="numeric"></div>
+    <div id="ef_out"></div></div>
+
+  <div class="rk" id="rk-zyk"><h3>Buszykluszeit: Bitrate oder Verarbeitung?</h3><div class="lh"><b>LH 6.1</b> Einsatz von höheren Datenraten (Beispiel 320 Byte hin und zurück, 500 µs Verarbeitung)</div>
+    <div class="in"><label>Paket hin [Byte]</label><input id="zy_a" value="320" inputmode="numeric"><label>Paket zurück [Byte]</label><input id="zy_b" value="320" inputmode="numeric">
+      <label>Verarbeitung [µs]</label><input id="zy_v" value="500" inputmode="numeric"></div>
+    <div id="zy_out"></div></div>
+
+  <div class="rk" id="rk-lambda"><h3>Frequenz ↔ Wellenlänge</h3><div class="lh"><b>LH 2.3.4</b> λ = c / f, c = 300 000 000 m/s · ab Leitungslänge ≈ λ/7 wird die Busleitung zur Antenne · <b>LH 2.5</b> Frequenzbänder</div>
+    <div class="in"><label>Frequenz</label><input id="wl_f" value="100" inputmode="decimal"><label>Einheit</label><select id="wl_u"><option value="1e3">kHz</option><option value="1e6" selected>MHz</option><option value="1e9">GHz</option></select></div>
+    <div id="wl_out"></div></div>
+
+  <div class="rk" id="rk-dz"><h3>PROFIdrive: Drehzahl ↔ Sollwert</h3><div class="lh"><b>LH 8.5.1/8.5.2</b> Integer −32768…32767 = −200…+200 %, 16384 (16#4000) = 100 %, Vorzeichen = Drehrichtung</div>
+    <div class="in"><label>Drehzahl [%]</label><input id="dz_p" value="50" inputmode="decimal"><label>oder Wert</label><input id="dz_i" placeholder="8192 oder 16#2000">
+      <label>n<sub>max</sub> [1/min] (optional)</label><input id="dz_n" value="3000" inputmode="numeric"></div>
+    <div id="dz_out"></div></div>
+
+  <div class="rk" id="rk-stw"><h3>PROFIdrive: Steuerwort STW1</h3><div class="lh"><b>LH 8.5.1</b> Belegung des Steuerworts, auscodierte Steuerbefehle (Bits 0–10 genormt, 11–15 herstellerspezifisch)</div>
+    <div class="btnrow" id="stw_btn"></div><div class="bits" id="stw_bits"></div><div id="stw_out"></div></div>
+
+  <div class="rk" id="rk-zsw"><h3>PROFIdrive: Zustandswort ZSW1 auswerten</h3><div class="lh"><b>LH 8.5.2/8.5.3</b> Bedeutung der Bits, Zustandsmaschine (Bit 4 und 5 invertiert)</div>
+    <div class="in"><label>ZSW1</label><input id="zsw_a" value="16#0237" placeholder="Hex oder Dezimal"></div>
+    <div id="zsw_out"></div></div>
+
+  </div>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const H=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(x,d)=>Number(x).toLocaleString('de-CH',{maximumFractionDigits:d==null?3:d});
+const err=t=>`<div class="err">⚠ ${H(t)}</div>`;
+const row=(k,v)=>`<tr><th>${k}</th><td>${v}</td></tr>`;
+/* ---------- Tabs */
+const app=$('app');
+function tab(calc){app.classList.toggle('calc',calc);$('tabN').classList.toggle('on',!calc);$('tabR').classList.toggle('on',calc);try{localStorage.setItem('tks_tab',calc?'R':'N')}catch(e){}}
+$('tabN').onclick=()=>tab(false);$('tabR').onclick=()=>tab(true);
+try{if(localStorage.getItem('tks_tab')==='R')tab(true)}catch(e){}
+document.querySelectorAll('#rechner .rk').forEach(c=>{const a=document.createElement('a');a.textContent=c.querySelector('h3').textContent;a.onclick=()=>c.scrollIntoView({behavior:'smooth',block:'start'});$('rknav').appendChild(a)});
+/* ---------- IPv4 */
+function parseIP(s){s=String(s).trim();const m=s.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;const o=m.slice(1).map(Number);if(o.some(x=>x>255))return null;return((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3]}
+const ipStr=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+const maskOf=p=>p===0?0:(0xFFFFFFFF<<(32-p))>>>0;
+function prefixOfMask(m){let p=0;while(p<32&&((m>>>(31-p))&1))p++;return maskOf(p)===m?p:-1}
+function parseMask(s){s=String(s).trim().replace(/^\//,'');if(s==='')return null;if(/^\d{1,2}$/.test(s)){const p=+s;return p<=32?p:-1}const m=parseIP(s);if(m==null)return -1;return prefixOfMask(m)}
+function bin(n,p){let b='';for(let i=31;i>=0;i--){const bit=(n>>>i)&1;const cls=(31-i)<p?'net':'host';b+=`<span class="${cls}">${bit}</span>`;if(i%8===0&&i)b+=' . ';}return `<span class="mono">${b}</span>`}
+function klasse(n){const a=n>>>24;if(a<128)return'A (0–127)';if(a<192)return'B (128–191)';if(a<224)return'C (192–223)';if(a<240)return'D (Multicast)';return'E (reserviert)'}
+function art(n){const a=n>>>24,b=(n>>>16)&255;if(a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168))return'privat (wird nicht ins Internet geroutet)';if(a===127)return'Loopback (eigener Rechner)';if(a===169&&b===254)return'APIPA / link-local (kein DHCP-Server gefunden)';if(a>=224&&a<240)return'Multicast';if(a>=240)return'reserviert';if(a===0)return'«dieses Netz» (0.0.0.0)';return'öffentlich (offizielle Adresse)'}
+function rIP(){
+  let s=$('ip_a').value.trim(),p=null;const sl=s.split('/');s=sl[0];if(sl[1]!=null)p=parseMask(sl[1]);
+  const pm=parseMask($('ip_m').value);if(pm!=null)p=pm;
+  const ip=parseIP(s);let o='';
+  if(ip==null){$('ip_out').innerHTML=err('IP-Adresse im Format a.b.c.d eingeben, z. B. 192.168.1.25');return}
+  if(p==null){p=ip>>>24<128?8:ip>>>24<192?16:24;o+=`<div class="note">Keine Maske angegeben – Standardmaske der Klasse angenommen (/${p}).</div>`}
+  if(p<0){$('ip_out').innerHTML=err('Ungültige Maske: Präfix 0–32 oder eine Maske mit lauter Einsen links, z. B. 255.255.255.224');return}
+  const m=maskOf(p),net=(ip&m)>>>0,bc=(net|(~m>>>0))>>>0,tot=Math.pow(2,32-p);
+  const hosts=p>=31?(p===31?2:1):tot-2,first=p>=31?net:net+1,last=p>=31?bc:bc-1;
+  o+='<table>'+row('Präfix / Maske',`/${p} = ${ipStr(m)}`)+row('Wildcard',ipStr((~m)>>>0))+row('Netzadresse',`<b>${ipStr(net)}</b>`)+row('Broadcast',`<b>${ipStr(bc)}</b>`)+
+    row('Host-Bereich',p>=31?(p===32?'nur diese eine Adresse':'2 Adressen (Punkt-zu-Punkt)'):`${ipStr(first)} – ${ipStr(last)}`)+row('Anzahl Hosts',`${fmt(hosts,0)} <span style="color:#777">(2<sup>${32-p}</sup> = ${fmt(tot,0)} Adressen − Netz − Broadcast)</span>`)+
+    row('Range-Notation',`${ipStr(net)} – ${ipStr(bc)}`)+row('Präfix-Notation',`${ipStr(net)}/${p}`)+row('Klasse',klasse(ip))+row('Art',art(ip))+'</table>';
+  o+=`<div class="steps"><div><b>Binär</b> (<span class="net">Netzanteil ${p} Bit</span> · <span class="host">Hostanteil ${32-p} Bit</span>)</div><div>IP&nbsp;&nbsp;&nbsp;&nbsp;${bin(ip,p)}</div><div>Maske&nbsp;${bin(m,p)}</div><div>UND&nbsp;&nbsp;&nbsp;${bin(net,p)} = ${ipStr(net)}</div></div>`;
+  const zs=$('ip_z').value.trim();
+  if(zs){const z=parseIP(zs);if(z==null)o+=err('Ziel-IP ungültig');else{const same=((z&m)>>>0)===net;o+=`<div class="note">Ziel ${ipStr(z)} UND Maske = ${ipStr((z&m)>>>0)} → ${same?'<span class="ok">gleiches Netz: direkt zustellen (ARP → MAC-Adresse)</span>':'<b style="color:#b91c1c">anderes Netz: über das Standard-Gateway (Router)</b>'}</div>`}}
+  $('ip_out').innerHTML=o}
+/* ---------- Range → Präfix */
+function rRange(){
+  const a=parseIP($('rg_a').value),b=parseIP($('rg_b').value);
+  if(a==null||b==null){$('rg_out').innerHTML=err('Beide Adressen im Format a.b.c.d eingeben');return}
+  if(b<a){$('rg_out').innerHTML=err('Die höchste Adresse muss grösser sein als die tiefste');return}
+  const n=b-a+1,x=(a^b)>>>0;let common=32;while(common>0&&(x>>>(32-common))!==0)common--;
+  const l2=Math.log2(n),exakt=Number.isInteger(l2)&&((a&maskOf(32-l2))>>>0)===a;
+  let o='<div class="steps">';
+  o+=`<div>1. Anzahl Adressen: höchste − tiefste + 1 = <b>${fmt(n,0)}</b></div>`;
+  o+=`<div>2. ${Number.isInteger(l2)?`${fmt(n,0)} = 2<sup>${l2}</sup> → <b>${l2} Bit</b> Hostanteil → Präfix 32 − ${l2} = <b>/${32-l2}</b>`:`${fmt(n,0)} ist keine Zweierpotenz → kein einzelnes Netz`}</div>`;
+  o+=`<div>3. Gleiche Bits von links: <b>${common}</b></div><div class="mono" style="margin-top:3px">tief&nbsp;&nbsp;${bin(a,common)}<br>hoch&nbsp;&nbsp;${bin(b,common)}</div></div>`;
+  if(exakt){const p=32-l2;o+='<table style="margin-top:6px">'+row('Präfix-Notation',`<b>${ipStr(a)}/${p}</b>`)+row('Subnetzmaske',ipStr(maskOf(p)))+row('Hosts',n>2?`${ipStr(a+1)} – ${ipStr(b-1)} (${fmt(n-2,0)})`:'–')+row('Broadcast',`<b>${ipStr(b)}</b>`)+'</table>'}
+  else{let cur=a,list=[];while(cur<=b&&list.length<64){let p=32;while(p>0){const m=maskOf(p-1);const nb=(cur&m)>>>0,bb=(nb|(~m>>>0))>>>0;if(nb!==cur||bb>b)break;p--}list.push(`${ipStr(cur)}/${p}`);cur=cur+Math.pow(2,32-p);if(cur>0xFFFFFFFF)break}
+    o+=`<div class="note">Der Bereich ist kein einzelnes Subnetz (Start muss ein Vielfaches der Blockgrösse sein). Er lässt sich mit diesen Netzen abdecken:</div><div class="mono">${list.join('<br>')}</div>`}
+  $('rg_out').innerHTML=o}
+/* ---------- Subnetze bilden */
+function rSub(){
+  const s=$('sb_n').value.trim().split('/'),ip=parseIP(s[0]),p0=s[1]!=null?parseMask(s[1]):null,v=parseInt($('sb_v').value,10),t=$('sb_t').value;
+  if(ip==null||p0==null||p0<0){$('sb_out').innerHTML=err('Netz in Präfix-Notation eingeben, z. B. 192.168.1.0/24');return}
+  if(!(v>0)){$('sb_out').innerHTML=err('Anzahl > 0 eingeben');return}
+  let bits,p;if(t==='n'){bits=Math.ceil(Math.log2(v));p=p0+bits}else{const hb=Math.ceil(Math.log2(v+2));p=32-hb;bits=p-p0}
+  if(p>32||bits<0){$('sb_out').innerHTML=err('Das passt nicht ins Netz /'+p0);return}
+  const net=(ip&maskOf(p0))>>>0,cnt=Math.pow(2,bits),size=Math.pow(2,32-p);
+  let o='<table>'+row('Neues Präfix',`/${p} = ${ipStr(maskOf(p))}`)+row('Geliehene Bits',`${bits} → ${fmt(cnt,0)} Subnetze`)+row('Pro Subnetz',`${fmt(size,0)} Adressen, ${fmt(Math.max(size-2,0),0)} Hosts`)+'</table>';
+  o+='<div class="list"><table><tr><th>#</th><th>Netz</th><th>Hosts</th><th>Broadcast</th></tr>';
+  for(let i=0;i<Math.min(cnt,256);i++){const n=net+i*size,b=n+size-1;o+=`<tr><td>${i+1}</td><td class="mono">${ipStr(n)}/${p}</td><td class="mono">${size>2?ipStr(n+1)+' – '+ipStr(b-1):'–'}</td><td class="mono">${ipStr(b)}</td></tr>`}
+  o+='</table></div>'+(cnt>256?`<div class="note">… nur die ersten 256 von ${fmt(cnt,0)} angezeigt</div>`:'');$('sb_out').innerHTML=o}
+/* ---------- MAC */
+function rMAC(){
+  const h=$('mac_a').value.replace(/[^0-9a-fA-F]/g,'');
+  if(h.length!==12){$('mac_out').innerHTML=err('12 Hex-Ziffern eingeben (6 Byte), Trennzeichen beliebig');return}
+  const by=h.match(/../g).map(x=>parseInt(x,16)),b0=by[0];const ig=b0&1,ul=(b0>>1)&1,bc=by.every(x=>x===255);
+  const hex=by.map(x=>x.toString(16).toUpperCase().padStart(2,'0'));
+  let o='<table>'+row('Schreibweisen',`<span class="mono">${hex.join('-')} · ${hex.join(':').toLowerCase()} · ${(hex.join('').match(/..../g)).join('.').toLowerCase()}</span>`)+
+   row('Hersteller-ID (OUI)',`<span class="mono net">${hex.slice(0,3).join('-')}</span> (Bit 47–24, von der IEEE vergeben)`)+row('Adapter-ID',`<span class="mono host">${hex.slice(3).join('-')}</span> (Bit 23–0, vom Hersteller)`)+
+   row('Bit 40 (I/G)',bc?'<b>Broadcast FF-FF-FF-FF-FF-FF</b>: alle Teilnehmer':ig?'1 = Gruppenadresse (Multicast)':'0 = adressiert ein einzelnes Gerät (Unicast)')+
+   row('Bit 41 (U/L)',ul?'1 = lokal verwaltete Adresse (selbst vergeben)':'0 = global verwaltet (vom Hersteller, weltweit eindeutig)')+
+   row('1. Byte binär',`<span class="mono">${b0.toString(2).padStart(8,'0').slice(0,6)}<b style="color:#c2410c">${(b0>>1&1)}${b0&1}</b></span> (die zwei hervorgehobenen Bits = 41 und 40)`)+'</table>';
+  o+='<div class="note">Herstellernamen (OUI-Liste) sind offline nicht hinterlegt; online z. B. unter «MAC vendor lookup» suchen.</div>';$('mac_out').innerHTML=o}
+/* ---------- Zahlensysteme */
+function parseNum(s){s=String(s).trim().replace(/_/g,'').replace(/\s/g,'');let m;if(!s)return null;
+  if((m=s.match(/^(?:16#|0x|\$)([0-9a-f]+)$/i)))return parseInt(m[1],16);if((m=s.match(/^([0-9a-f]+)h$/i)))return parseInt(m[1],16);
+  if((m=s.match(/^(?:2#|0b)([01]+)$/i)))return parseInt(m[1],2);if((m=s.match(/^(?:8#)([0-7]+)$/)))return parseInt(m[1],8);
+  if((m=s.match(/^-?\d+$/)))return parseInt(s,10);if(/^[0-9a-f]+$/i.test(s)&&/[a-f]/i.test(s))return parseInt(s,16);return null}
+function grp(b,n){return b.replace(new RegExp(`(.{${n}})(?=.)`,'g'),'$1 ')}
+function rZahl(){
+  const w=+$('zs_w').value,v=parseNum($('zs_a').value);if(v==null||isNaN(v)){$('zs_out').innerHTML=err('Zahl eingeben: dezimal, 16#… / 0x… (hex) oder 2#… / 0b… (binär)');return}
+  const lim=Math.pow(2,w);if(v>=lim||v<-lim/2){$('zs_out').innerHTML=err(`Passt nicht in ${w} Bit`);return}
+  const u=v<0?v+lim:v,s=u>=lim/2?u-lim:u;
+  $('zs_out').innerHTML='<table>'+row('Dezimal (ohne Vorz.)',fmt(u,0))+row('Dezimal (mit Vorz.)',`${fmt(s,0)} <span style="color:#777">(${w===8?'SINT':w===16?'INT':'DINT'})</span>`)+row('Hexadezimal',`<span class="mono">16#${u.toString(16).toUpperCase().padStart(w/4,'0')}</span>`)+row('Binär',`<span class="mono">2#${grp(u.toString(2).padStart(w,'0'),4)}</span>`)+(w===32?row('als IP-Adresse',ipStr(u>>>0)):'')+'</table>'}
+/* ---------- Übertragungszeit */
+const t=x=>x>=1?fmt(x,3)+' s':x>=1e-3?fmt(x*1e3,3)+' ms':x>=1e-6?fmt(x*1e6,3)+' µs':fmt(x*1e9,2)+' ns';
+function rate(){const v=$('tz_r').value;$('tz_x').disabled=v!=='x';return v==='x'?parseFloat($('tz_x').value):parseFloat(v)}
+function rZeit(){
+  let n=parseFloat($('tz_n').value),oh=parseFloat($('tz_o').value)||0;const r=rate();
+  if(!(n>=0)||!(r>0)){$('tz_out').innerHTML=err('Nutzdaten und Bitrate eingeben');return}
+  const pad=$('tz_p').checked&&n<46?46-n:0,tot=n+pad+oh,tb=1/r,tB=8*tb,tf=tot*tB;
+  $('tz_out').innerHTML='<table>'+row('T<sub>Bit</sub> = 1/Bitrate',t(tb))+row('T<sub>Byte</sub> = 8·T<sub>Bit</sub>',t(tB))+row('Telegrammgrösse',`${fmt(n,0)}${pad?` + ${pad} Füllbytes`:''} + ${fmt(oh,0)} = <b>${fmt(tot,0)} Byte</b> = ${fmt(tot*8,0)} Bit`)+row('Übertragungszeit',`<b>${t(tf)}</b>`)+row('Telegramme pro Sekunde',fmt(1/tf,0)+' (ohne Pausen)')+'</table>'+
+   `<div class="note">Rechenweg: ${fmt(tot,0)} Byte · ${t(tB)} = ${t(tf)}. Ethernet-Overhead 26 Byte = Präambel 7 + Starterkennung 1 + Ziel 6 + Quelle 6 + Länge 2 + Prüfsumme 4 (LH 5.2.1); Nutzdaten 46–1500 Byte.</div>`}
+/* ---------- Effizienz */
+function rEff(){
+  const n=parseFloat($('ef_n').value),g=n+(parseFloat($('ef_p').value)||0)+(parseFloat($('ef_a').value)||0)+(parseFloat($('ef_q').value)||0);
+  if(!(n>0)){$('ef_out').innerHTML=err('Nutzdaten > 0 eingeben');return}
+  const e=n/g*100;$('ef_out').innerHTML='<table>'+row('Gesendete Daten',`${fmt(g,0)} Byte`)+row('Effizienz',`<b style="font-size:16px">${fmt(e,2)} %</b> ${e>=50?'<span class="ok">gut</span>':e<5?'<b style="color:#b91c1c">schlecht</b>':''}`)+'</table>'+
+   `<div class="note">${fmt(n,0)} / ${fmt(g,0)} · 100 % = ${fmt(e,2)} %. Standardwerte aus dem LH-Beispiel: Ethernet + IP + TCP 72 Byte, Applikation 10 Byte, Quittung 73 Byte. 16 Endschalter = 2 Byte Nutzdaten.</div>`}
+/* ---------- Buszykluszeit */
+function rZyk(){
+  const a=parseFloat($('zy_a').value)||0,b=parseFloat($('zy_b').value)||0,v=(parseFloat($('zy_v').value)||0)*1e-6;
+  let o='<table><tr><th>Bitrate</th><th>Übertragung</th><th>Verarbeitung</th><th>Buszyklus</th><th>Leistung</th></tr>',base=null;
+  [[10e6,'10 Mbit/s'],[100e6,'100 Mbit/s'],[1e9,'1 Gbit/s']].forEach(([r,l])=>{const tu=(a+b)*8/r,tz=tu+v;if(base==null)base=tz;o+=`<tr><td>${l}</td><td>${t(tu)}</td><td>${t(v)}</td><td><b>${t(tz)}</b></td><td>${fmt(base/tz*100,0)} %</td></tr>`});
+  $('zy_out').innerHTML=o+'</table><div class="note">Leistung bezogen auf 10 Mbit/s. Sobald die Verarbeitungszeit des Geräts dominiert, bringt eine höhere Bitrate kaum noch etwas (LH rundet 512 µs auf 500 µs).</div>'}
+/* ---------- Wellenlänge */
+const BAND=[[30e3,300e3,'LW Langwelle','Zeitzeichen-Sender'],[300e3,3e6,'MW Mittelwelle','Mittelwellen-Rundfunk'],[3e6,30e6,'KW Kurzwelle','Amateurfunk, RFID'],[30e6,300e6,'UKW Ultrakurzwelle','UKW-Rundfunk, Flugfunk'],[300e6,3e9,'Dezimeterwellen','Mobilfunk, WLAN 2.4 GHz'],[3e9,30e9,'Zentimeterwellen','Radar, Richtfunk, Satellitenfunk, WLAN 5 GHz'],[30e9,300e9,'Millimeterwellen','Hochfrequenzradar']];
+function rWl(){
+  const f=parseFloat(String($('wl_f').value).replace(',','.'))*parseFloat($('wl_u').value);if(!(f>0)){$('wl_out').innerHTML=err('Frequenz > 0 eingeben');return}
+  const l=3e8/f,b=BAND.find(x=>f>=x[0]&&f<x[1]);const m=x=>x>=1000?fmt(x/1000,3)+' km':x>=1?fmt(x,3)+' m':x>=0.01?fmt(x*100,2)+' cm':fmt(x*1000,2)+' mm';
+  $('wl_out').innerHTML='<table>'+row('Wellenlänge λ = c/f',`<b>${m(l)}</b>`)+row('λ / 7',`${m(l/7)} <span style="color:#777">– ab dieser Leitungslänge wirkt die Busleitung als Antenne</span>`)+row('Frequenzband',b?`${b[2]} – ${b[3]}`:'ausserhalb der Tabelle im LH')+'</table>'}
+/* ---------- Drehzahl */
+function rDz(src){
+  const nmax=parseFloat($('dz_n').value);let i;
+  if(src==='i'){const v=parseNum($('dz_i').value);if(v==null){$('dz_out').innerHTML=err('Wert als Dezimalzahl oder 16#… eingeben');return}i=v>32767&&v<=65535?v-65536:v;$('dz_p').value=fmt(i*100/16384,3).replace(/’/g,'')}
+  else{const p=parseFloat(String($('dz_p').value).replace(',','.'));if(isNaN(p)){$('dz_out').innerHTML=err('Drehzahl in % eingeben');return}i=Math.round(p*16384/100)}
+  if(i>32767||i<-32768){$('dz_out').innerHTML=err('Bereich −200 % … +200 % (−32768 … 32767)');return}
+  const u=i<0?i+65536:i,p=i*100/16384;
+  $('dz_out').innerHTML='<table>'+row('Sollwert (INT)',`<b>${fmt(i,0)}</b>`)+row('Hexadezimal',`<span class="mono">16#${u.toString(16).toUpperCase().padStart(4,'0')}</span>`)+row('Drehzahl',`${fmt(p,3)} % ${p>0?'(Rechtslauf)':p<0?'(Linkslauf)':''}`)+(nmax>0?row('Drehzahl absolut',`${fmt(p/100*nmax,1)} 1/min (bei 100 % = ${fmt(nmax,0)} 1/min)`):'')+'</table>'+
+   `<div class="note">Rechnung: % · 16384 / 100 = ${fmt(p,3)} · 163.84 = ${fmt(i,0)}.</div>`}
+/* ---------- STW1 */
+const STW=['EIN / AUS1','kein AUS2 (Austrudeln)','kein AUS3 (Schnellhalt)','Impulsfreigabe (Betrieb freigeben)','Hochlaufgeber-Freigabe','Hochlaufgeber nicht einfrieren','Sollwert-Freigabe','Fehler quittieren (pos. Flanke)','Tippen rechts','Tippen links','Steuerung durch SPS','Reversieren (Siemens)','herstellerspezifisch','herstellerspezifisch','herstellerspezifisch','herstellerspezifisch'];
+const CMD=[['EIN',0x47F,'Betrieb freigegeben, Start mit geführtem Hochlauf'],['AUS1',0x47E,'Stopp mit der Tieflauframpe → Grundzustand / verlässt Einschaltsperre'],['AUS2',0x47D,'Impulse abgestellt, freier Auslauf → Einschaltsperre'],['AUS3',0x47B,'Nothalt an Strom- bzw. ZwK-Spannungsgrenze → Einschaltsperre'],['Quittieren',0x4FE,'Fehler quittieren zusammen mit AUS1 (Bit 7 positive Flanke) → Einschaltsperre']];
+let stw=0x47E;
+function rStw(){
+  $('stw_bits').innerHTML=STW.map((n,i)=>`<label class="${(stw>>i)&1?'on':''}"><input type="checkbox" data-b="${i}" ${(stw>>i)&1?'checked':''}> Bit ${i}: ${H(n)}</label>`).join('');
+  $('stw_bits').querySelectorAll('input').forEach(c=>c.onchange=()=>{stw^=1<<(+c.dataset.b);rStw()});
+  const c=CMD.find(x=>x[1]===stw);
+  $('stw_out').innerHTML='<table>'+row('STW1',`<b class="mono">16#${stw.toString(16).toUpperCase().padStart(4,'0')}</b> = ${stw} dez`)+row('Binär',`<span class="mono">${grp(stw.toString(2).padStart(16,'0'),4)}</span>`)+row('Befehl',c?`<b>${c[0]}</b>: ${c[2]}`:'kein auscodierter Standardbefehl')+'</table>'+
+    '<div class="note">Reihenfolge nach Störung: Quittieren 16#4FE → AUS1 16#47E → EIN 16#47F. Nach AUS2/AUS3 zuerst AUS1, dann EIN.</div>'}
+$('stw_btn').innerHTML=CMD.map((c,i)=>`<button data-i="${i}">${c[0]} 16#${c[1].toString(16).toUpperCase()}</button>`).join('');
+$('stw_btn').querySelectorAll('button').forEach(b=>b.onclick=()=>{stw=CMD[+b.dataset.i][1];rStw()});
+/* ---------- ZSW1 */
+const ZSW=[['Einschaltbereit',1],['Betriebsbereit',1],['Betrieb freigegeben',1],['Störung wirksam',1],['Austrudeln aktiv (AUS2)',0],['Schnellhalt aktiv (AUS3)',0],['Einschaltsperre',1],['Warnung aktiv',1],['Soll-/Istwert-Abweichung im Toleranzbereich',1],['Führung durch SPS gefordert',1],['Maximalfrequenz überschritten',1]];
+function rZsw(){
+  const v=parseNum($('zsw_a').value);if(v==null||v<0||v>65535){$('zsw_out').innerHTML=err('ZSW1 als 16#… oder Dezimalzahl (0–65535) eingeben');return}
+  const b=i=>(v>>i)&1;let o='<table><tr><th>Bit</th><th>Wert</th><th>Bedeutung</th></tr>';
+  ZSW.forEach(([n,aktiv],i)=>{const on=b(i)===aktiv;o+=`<tr><td>${i}</td><td class="mono">${b(i)}</td><td style="${on?'font-weight:600':'color:#888'}">${on?'':'nicht: '}${H(n)}${aktiv===0?' <span style="color:#c2410c">(invertiert)</span>':''}</td></tr>`});
+  let z;if(b(3))z='Störung → quittieren (16#4FE)';else if(b(6))z='Einschaltsperre → zuerst AUS1 (16#47E)';else if(b(2))z='Betrieb freigegeben – Antrieb folgt dem Sollwert';else if(b(1))z='Betriebsbereit';else if(b(0))z='Einschaltbereit → EIN (16#47F)';else z='Nicht einschaltbereit';
+  if(!b(4))z+=' · Austrudeln (AUS2) aktiv';if(!b(5))z+=' · Schnellhalt (AUS3) aktiv';
+  $('zsw_out').innerHTML=`<div style="margin-bottom:5px">Zustand: <b>${H(z)}</b> <span class="mono" style="color:#777">(${grp(v.toString(2).padStart(16,'0'),4)})</span></div>`+o+'</table>'}
+/* ---------- verbinden */
+const on=(ids,f)=>ids.forEach(i=>{$(i).addEventListener('input',f);$(i).addEventListener('change',f)});
+on(['ip_a','ip_m','ip_z'],rIP);on(['rg_a','rg_b'],rRange);on(['sb_n','sb_t','sb_v'],rSub);on(['mac_a'],rMAC);on(['zs_a','zs_w'],rZahl);
+on(['tz_n','tz_o','tz_r','tz_x','tz_p'],rZeit);on(['ef_n','ef_p','ef_a','ef_q'],rEff);on(['zy_a','zy_b','zy_v'],rZyk);on(['wl_f','wl_u'],rWl);
+$('dz_p').addEventListener('input',()=>{$('dz_i').value='';rDz('p')});$('dz_n').addEventListener('input',()=>rDz($('dz_i').value?'i':'p'));$('dz_i').addEventListener('input',()=>rDz('i'));on(['zsw_a'],rZsw);
+rIP();rRange();rSub();rMAC();rZahl();rZeit();rEff();rZyk();rWl();rDz('p');rStw();rZsw();
+window.TKSRechner={parseIP,ipStr,maskOf};
+})();
+</script>

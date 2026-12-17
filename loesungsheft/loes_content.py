@@ -1,6 +1,6 @@
-# Inhalt des Lösungshefts. Tags: LH = Lösung aus Lehrheft Kap. 16, WF = Antwortblatt, ERG = von Claude ergänzt
+# Inhalt des Lösungshefts. Tags: LH = Lösung aus Lehrheft Kap. 16, WF = Antwortblatt (WH-Antwort), ERG = von Claude ergänzt
 # Struktur: Liste von Teilen -> Abschnitte -> Fragen (nr, frage, [(tag, text, quelle)])
-LH='LH-Lösung'; WF='WF-Antwort'; ERG='Ergänzt'
+LH='LH-Lösung'; WF='WH-Antwort'; ERG='Ergänzt'
 
 TEIL_A=[
 ("1.1.3","Aufgaben zur Einführung","LH S. 13 · Lösung S. 296",[
@@ -110,80 +110,80 @@ TEIL_A=[
 
 # Wiederholungsfragen: (Kürzel, Titel, Hinweis, Fragen)
 TEIL_B=[
-("WF1-4","Wiederholungsfragen Lektion 1–4 (L05)","",[
+("WH1-4","Wiederholungsfragen Lektion 1–4 (L05)","",[
  ("1","In welcher Schicht des ISO/OSI-Modells arbeitet ein normaler Ethernet-Switch?",[(WF,"Schicht 2 (Sicherungsschicht, arbeitet mit MAC-Adressen).","")]),
  ("2","Wofür stehen «ISO» und «OSI»?",[(WF,"ISO = International Organization for Standardization; OSI = Open Systems Interconnection (Model).","")]),
  ("3","Was passiert in den Schichten 1–7 bezüglich der Nutzdaten?",[(WF,"Jede Schicht fügt einen eigenen Header hinzu (beim Sender ein-, beim Empfänger auspacken); dadurch wird der Anteil der eigentlichen Nutzdaten pro Telegramm kleiner.",""),(ERG,"Siehe LH 1.2.3 «Ein- und Auspacken der Nutzdaten».","LH S. 18")]),
  ("4","In welche Ebenen kann die betriebliche Kommunikation aufgeteilt werden?",[(WF,"Unternehmensleitebene, Betriebsleitebene, Steuerungsebene.","")]),
 ]),
-("WF5-8","Wiederholungsfragen Lektion 5–8 (L09)","",[
+("WH5-8","Wiederholungsfragen Lektion 5–8 (L09)","",[
  ("1","Übertragungsart für > 100 Mbit/s über mehr als 1000 m?",[(WF,"Lichtwellenleiter Monomode (alternativ Richtfunk).","")]),
  ("2","A) Störeinflüsse auf Kupferkabel? B) Hauptsächliche Gegenmassnahmen?",[(WF,"A) Galvanische, induktive, kapazitive und elektromagnetische Einkopplung. B) Abgeschirmte Kabel mit beidseitig aufgelegtem Schirm; Kommunikationskabel möglichst getrennt verlegen.",""),(ERG,"Details in LH 2.3 «Störmechanismen bei Kabel und deren Beseitigung».","LH S. 27")]),
  ("3","Was bedeutet «SF/FQP»?",[(WF,"SF = Geflechts- und Folien-Gesamtschirm; F = Folienschirm um die Adern; QP = Quad Pair (Sternvierer, 4 Adern).","")]),
  ("4","Schlechte WLAN-Verbindung mit 11g, Kollege per Kabel hat keine Probleme. Was tun?",[(WF,"Wenn möglich 802.11h verwenden oder einen freien Kanal suchen.",""),(ERG,"Weitere Massnahmen: auf neueren Standard (802.11n/ac) und das weniger belegte 5-GHz-Band wechseln; Abstand zum Access Point verkleinern bzw. Sichtverbindung herstellen; Störquellen und Hindernisse (Metall) vermeiden.","LH 2.5")]),
 ]),
-("WF9-12","Wiederholungsfragen Lektion 9–12 (L13, auch 9–12a)","Variante a (WF9-12a) hat dieselben Fragen ohne Antwortblatt.",[
+("WH9-12","Wiederholungsfragen Lektion 9–12 (L13, auch 9–12a)","Variante a (WH9-12a) hat dieselben Fragen ohne Antwortblatt.",[
  ("1","Was unterscheidet CODESYS von Step 7?",[(WF,"ST entspricht SCL; Pointerarithmetik möglich; verschiedene Tasks mit fester Zykluszeit (z. B. alle 10 ms) möglich.",""),(ERG,"Zusätzlich: CODESYS ist herstellerunabhängig und läuft auf Steuerungen vieler Hersteller (IEC 61131-3), Step 7 ist an Siemens-Steuerungen gebunden; CODESYS kennt Funktionsbausteine mit Instanzen ohne separate Instanz-DBs.","LH Kap. 3")]),
  ("2","A) Was ist ein Aufzählungstyp? B) Wie wird er eingesetzt?",[(WF,"A) Die Variable kann nur vordefinierte Werte annehmen. B) Für Statusrückmeldungen und Schrittabläufe; durch die benannten Werte ist der Code besser lesbar.",""),(ERG,"Beispiel: TYPE E_State : (STOPPED := 0, RUNNING := 1, ERROR := 2); END_TYPE – LH 3.4.6.","LH S. 61")]),
  ("3","Erfinde eine Frage inkl. Antwort zum bisherigen TKS-Stoff.",[(ERG,"Beispielfrage: «Warum nimmt die Nutzdatenmenge pro Telegramm ab, je mehr Schichten durchlaufen werden?» Antwort: Jede Schicht ergänzt einen Header mit Steuerinformationen (Adressen, Prüfsumme usw.), dadurch steigt der Overhead.","Beispiel")]),
  ("4","Wie erstellt man einen Funktionsbaustein in CODESYS?",[(WF,"Unter «Application» ein POU-Objekt vom Typ Funktionsbaustein einfügen. Schnittstellenvariablen (VAR_INPUT/VAR_OUTPUT) im Kopf des Editors deklarieren. Verwendung über eine Instanz, die im Kopf des aufrufenden Bausteins deklariert wird.","")]),
 ]),
-("WF13-16","Wiederholungsfragen Lektion 13–16 (L17)","",[
+("WH13-16","Wiederholungsfragen Lektion 13–16 (L17)","",[
  ("1","A) Wie wird in CODESYS eine Webvisualisierung gemacht? B) Webadresse?",[(WF,"A) Im Visualization Manager die Web-Visualisierung aktivieren und Startvisualisierung wählen. B) http://<IP der Steuerung>:8080/webvisu.htm (lokal: localhost).","")]),
  ("2","Was bedeutet «IEEE 802.11n»?",[(WF,"WLAN-Standard des IEEE (Institute of Electrical and Electronics Engineers); 802.11n: 2,4 und 5 GHz, Übertragung auf mehreren Kanälen/Antennen gleichzeitig (MIMO).","")]),
  ("3","Drei Beispiele für Formatangaben bei einer Textausgabe (Texte.Text).",[(WF,"Aus der Tabelle des Antwortblatts (dort nur als Bild): %d bzw. %i – Ganzzahl dezimal; %b – dual; %o – oktal; %x – hexadezimal; %u – vorzeichenlos dezimal; %f – Gleitkommazahl (z. B. %2.3f = 3 Nachkommastellen); %e/%E – Exponentialdarstellung; %t[HH:mm:ss:ms] – Uhrzeit; %t[yyyy-MM-dd dddd] – Datum mit Wochentag; %s – Text (STRING).","Antwortblatt S. 2")]),
  ("4","Was macht: tmpInt := (SIZEOF(randArr) / SIZEOF(randArr[0]) - 1);",[(WF,"Berechnet den maximalen Index des Arrays randArr (Anzahl Elemente − 1, bei Index ab 0). SIZEOF liefert die Grösse einer Variable in Byte.","")]),
 ]),
-("WF17-20","Wiederholungsfragen Lektion 17–20 (L21)","",[
+("WH17-20","Wiederholungsfragen Lektion 17–20 (L21)","",[
  ("1","Was macht ein DHCP-Server?",[(WF,"Dynamic Host Configuration Protocol: verwaltet IP-Adressen und verteilt sie automatisch an anfragende Hosts: eindeutige IP-Adresse, Subnetzmaske, Standard-Gateway, DNS-Server.","")]),
  ("2","Was ist «RFC xxx»?",[(WF,"Request for Comments: nummerierte Normierungsdokumente des Internets, herausgegeben vom RFC-Editor unter der Internet Society (ISOC).",""),(ERG,"Siehe LH 5.1.2; Beispiele RFC 1918 (private Adressen), RFC 3330.","LH S. 89, 102")]),
  ("3","A) Buszugriffsverfahren von Ethernet? B) Funktionsweise?",[(WF,"A) CSMA/CD (Carrier Sense Multiple Access with Collision Detection). B) «Stammtisch»: Station wartet, bis der Bus frei ist; bei einer Kollision bemerken es beide Sender, brechen ab und versuchen es nach einer zufälligen Wartezeit erneut.","")]),
  ("4","Wie funktioniert die Subnetzmaske?",[(WF,"Bitweise UND-Verknüpfung von IP-Adresse und Maske ergibt den Netzwerk-Adressteil; alle Bits des Netzteils sind in der Maske 1.","")]),
 ]),
-("WF21-24","Wiederholungsfragen Lektion 21–24 (L25)","",[
+("WH21-24","Wiederholungsfragen Lektion 21–24 (L25)","",[
  ("1","Aufgaben der Netzwerkzugriffs-, Internet- und Transportschicht?",[(WF,"a) Netzwerkzugriff: Telegramm verpacken und im eigenen (lokalen) Netz versenden. b) Internet: Datenpakete über hierarchische Netze transportieren (IP-Adressierung, Routing). c) Transport (TCP): verbindungsorientiert, verbindet Prozesse, korrigiert Übertragungsfehler, garantiert Reihenfolge.","")]),
  ("2","Unterschied TCP und UDP?",[(WF,"TCP: verbindungsorientiert, Fehlerkorrektur, korrekte Reihenfolge, grösserer Header. UDP: verbindungslos, keine Fehlerkorrektur, keine Reihenfolgegarantie, 8-Byte-Header.",""),(ERG,"Korrektur: Der TCP-Header ist mindestens 20 Byte lang (ohne Optionen), nicht 24 Byte.","LH 5.5.5")]),
  ("3","Wo macht UDP Sinn und warum?",[(WF,"Ton-/Videostreaming (schnell, kleine Fehler stören nicht); VPN-Tunnel (darin läuft bereits TCP); DNS (eine Anfrage passt in ein Telegramm).",""),(ERG,"Auch: CODESYS-Netzwerkvariablen (UDP-Broadcast, LH Kap. 9) und zyklische Prozessdaten, bei denen ein verlorener Wert sofort durch den nächsten ersetzt wird.","LH Kap. 9")]),
  ("4","Was ist ICMP?",[(WF,"Internet Control Message Protocol: Status- und Fehlermeldungen für IP-Netzknoten (z. B. ping, traceroute).","")]),
 ]),
-("WF25-28","Wiederholungsfragen Lektion 25–28 (L29)","",[
+("WH25-28","Wiederholungsfragen Lektion 25–28 (L29)","",[
  ("1","Was ist DFP (Dynamic Frame Packing), wie funktioniert es?",[(WF,"Daten für alle Geräte einer Linie werden in ein einziges Telegramm gepackt. Jedes Gerät entnimmt seinen Teil, schneidet ihn ab und leitet den Rest mit neu berechneter Prüfsumme (CRC) weiter.",""),(ERG,"LH 6.2.6.","LH S. 131")]),
  ("2","Warum ist der Bus mit IRT schneller?",[(WF,"Bei IRT entfallen TCP/IP; es gibt ein reserviertes IRT-Intervall mit Vorrang im Zyklus; mit DFP zusätzliche Steigerung.","")]),
  ("3","Was ist Jitter?",[(WF,"Abweichung der Zykluszeit; allgemein Schwankung des Takts bzw. im Netzwerk Varianz der Laufzeit von Paketen.","")]),
  ("4","Braucht PROFINET spezielle Hardware?",[(WF,"Für NRT und RT reichen Standard-Ethernet-Komponenten; für IRT braucht es teils spezielle Hardware (z. B. IRT-fähige Switches).","")]),
 ]),
-("WF29-32","Wiederholungsfragen Lektion 29–32 (L33)","",[
+("WH29-32","Wiederholungsfragen Lektion 29–32 (L33)","",[
  ("1","Unterschied Projektdatei und Archivdatei in CODESYS?",[(WF,"Projektdatei (.project): Konfiguration und selbst geschriebenes Programm. Archivdatei (.projectarchive): enthält alle Informationen des Projekts inkl. verwendeter Bibliotheken und Gerätebeschreibungen – zum Weitergeben auf andere Rechner.","")]),
  ("2","Was heissen NRT, RT, IRT, DFP?",[(WF,"NRT = Non-Realtime, RT = Realtime, IRT = Isochronous Realtime, DFP = Dynamic Frame Packing.","")]),
  ("3","Vor- und Nachteile von UDP?",[(WF,"Vorteile: einfacher Aufbau, kleiner Header, schnell. Nachteile: keine Fehlerkorrektur, keine Reihenfolge, ungesicherte Übertragung.","")]),
  ("4","Was macht ein Router (Ethernet)?",[(WF,"Verbindet Netzwerke (Subnetze) miteinander, meist an der Netzgrenze (z. B. zum Internet). Entscheidet über die Routing-Tabelle, welchen Weg ein Paket nimmt. Mindestens zwei Netzwerkanschlüsse, arbeitet auf OSI-Schicht 3.","")]),
 ]),
-("WF33-36","Wiederholungsfragen Lektion 33–36 (L37)","",[
+("WH33-36","Wiederholungsfragen Lektion 33–36 (L37)","",[
  ("1","A) Wie viele Applikationsklassen gibt es? B) Unterschiede?",[(WF,"A) 6. B) AK1: Antrieb über Hauptsollwert (Drehzahl), Regelung im Antrieb. AK2: wie 1, zusätzlich dezentrale Technologiefunktionen/Querverkehr. AK3: Positionierantrieb (Lageregelung im Antrieb). AK4/5: zentrale Bewegungsführung, Drehzahl-Sollwert- und Lage-Istwert-Schnittstelle, taktsynchron. AK6: wie 5, zusätzlich Querverkehr, winkelsynchron.","")]),
  ("2","Vorteil von PROFIdrive?",[(WF,"Herstellerübergreifend normierte Kopplung zwischen Steuerung und Antrieb; skalierbar über die Applikationsklassen.","")]),
  ("3","Wie ist die Kommunikation aufgeteilt?",[(WF,"Drei Dienste: zyklischer Datenaustausch, azyklischer Datenaustausch, taktsynchroner Betrieb.","")]),
  ("4","Format des Drehzahl-Sollwerts?",[(WF,"Vorzeichenbehaftete Zahl: positiv = Rechtslauf, negativ = Linkslauf; normiert bis ±16384.",""),(ERG,"Präziser: Normierung 16#4000 = 16384 = 100 % der Bezugsdrehzahl; Wertebereich der INT −32768…+32767 entspricht etwa −200 %…+200 %.","nicht im LH")]),
 ]),
-("WF37-40","Wiederholungsfragen Lektion 37–40 (L41)","",[
+("WH37-40","Wiederholungsfragen Lektion 37–40 (L41)","",[
  ("1","A) Funktionsweise der CPU-CPU-Kommunikation (CODESYS)? B) Voraussetzungen?",[(WF,"A) Netzwerkvariablen werden definiert und per UDP-Broadcast versendet; alle CPUs empfangen, nur die mit der passenden Listen-ID wertet aus; pro Variable nur eine Richtung. B) Auf den Steuerungen muss ein CODESYS-Runtime laufen, das Netzwerkvariablen unterstützt.","")]),
  ("2","Welche Arten gibt es, einen PROFIdrive-Motor zu stoppen?",[(WF,"AUS1: Stopp mit Tieflauframpe. AUS2: freier Auslauf (Impulssperre). AUS3: Schnellhalt mit Tieflauf an der Stromgrenze.","")]),
  ("3","A) Mit welchem PROFIBUS-Protokoll wurde Querverkehr möglich? B) Was bringt er?",[(WF,"A) DP-V2. B) Andere Slaves hören mit, wenn der Master Daten von einem Slave anfordert; effizientere Kommunikation, schnelle achsübergreifende Regelungen.","")]),
  ("4","Was ist DHCP?",[(WF,"Dynamic Host Configuration Protocol; ein DHCP-Server vergibt IP-Adresse und Subnetzmaske (und Gateway/DNS) an die Teilnehmer.","")]),
 ]),
-("WF41-44","Wiederholungsfragen Lektion 41–44 (L45)","Im Antwortblatt sind bei Frage 2 die Fragetexte vertauscht.",[
+("WH41-44","Wiederholungsfragen Lektion 41–44 (L45)","Im Antwortblatt sind bei Frage 2 die Fragetexte vertauscht.",[
  ("1","Wie werden Bibliotheken in CODESYS eingebunden?",[(WF,"Über den Bibliotheksverwalter: Bibliothek auswählen und hinzufügen (z. B. «Network», LH 10.2).","")]),
  ("2","Wie wird eine offene TCP-Kommunikation aufgebaut? Ablauf.",[(WF,"Verbindung aufbauen mit NBS.TCP_Client; zyklisch senden (TCP_Write) und empfangen (TCP_Read); Verbindung abbauen (TCP_Client deaktivieren); Fehlerbehandlung nicht vergessen.",""),(ERG,"Beispiel-Schrittkette im Code L42: 0 Warten → 5 Verbinden → 10 Warten auf Start → 14 Werte bereitstellen → 15 Senden → 20 Empfangen → 25 Reset / 99 Fehler.","Code L42")]),
  ("3","Vor- und Nachteile offene TCP- vs. CPU-CPU-Kommunikation?",[(WF,"Vorteile: Verbindung auch zu Fremd-CPUs/Geräten anderer Hersteller, Client-Server-Struktur, gesicherte Übertragung (TCP). Nachteil: grösserer Programmieraufwand.","")]),
  ("4","Was bedeutet asynchrone Arbeitsweise einer Funktion?",[(WF,"Die Funktion wird nicht in einem Zyklus fertig; sie muss mit denselben Parametern so lange aufgerufen werden, bis sie «fertig» meldet.","")]),
 ]),
-("WF45-48","Wiederholungsfragen Lektion 45–48 (L49)","",[
+("WH45-48","Wiederholungsfragen Lektion 45–48 (L49)","",[
  ("1","Was ist ein «Handle», der einem FB übergeben wird?",[(WF,"Eine Referenz auf eine Ressource (z. B. eine aufgebaute Verbindung), etwa hConnection von tcp_Client.","")]),
  ("2","Einfachste Art, eine Funktion/einen FB in CODESYS einzubinden?",[(WF,"Im Bausteinkopf deklarieren (z. B. tcp_client : NBS.TCP_Client;) und im Editor über Rechtsklick → Eingabehilfe den Aufruf einfügen.","")]),
  ("3","A) Befehl für einen Schrittablauf? B) Mustercode.",[(WF,"A) CASE. B) CASE eState OF 0: (* Befehle Schritt 0 *) IF Bedingung THEN eState := 10; END_IF  10: … END_CASE","")]),
  ("4","Warum bei Kommunikationsfehler die Verbindung programmtechnisch schliessen?",[(WF,"Damit der reservierte Speicher (Ressourcen) wieder freigegeben wird; sonst wird bei jedem neuen Verbindungsaufbau neuer Speicher belegt, bis keiner mehr frei ist.","")]),
  ("5","A) Drei Typen/Einsatzgebiete von Leitsystemen? B) Aufgaben je Typ.",[(WF,"A) Verkehrsleittechnik, Produktionsleittechnik, Prozess- und Verfahrenstechnik.",""),(ERG,"B) Verkehrsleittechnik: Verkehrsflüsse bei Sondersituationen planen, Stau- und Unwetterwarnungen, aktive Verkehrsführung (Umleitungen, Sperrungen, Tempolimits). Produktionsleittechnik: Produktion in Echtzeit führen und steuern, Fertigungszellen koordinieren, Belegung der Zellen, Prozessdaten zur Effizienzauswertung sammeln. Verfahrens-/Lebensmittelprozesse: Prozessgrössen (Temperatur, Durchfluss) überwachen, Regler optimieren, Rezepturen, Material und Anlagenteile verwalten, Produktion nach Rezeptur und Menge führen.","LH 11.2.1–11.2.3, S. 209–211")]),
 ]),
-("WF49-52","Wiederholungsfragen Lektion 49–52 (L53)","",[
+("WH49-52","Wiederholungsfragen Lektion 49–52 (L53)","",[
  ("1","A) Was ist ein Trend? B) Was beachten (Darstellung, Daten)?",[(WF,"A) Grafische Darstellung von Daten über einen Zeitraum. B) Nicht zu viele Kurven pro Trend, gute Beschriftung, evtl. Farben; nur aussagekräftige Daten aufzeichnen, Datenvolumen bei Langzeitaufzeichnung beachten.","")]),
  ("2","Was macht eine Bedienung intuitiv (mind. 4 Eigenschaften)?",[(WF,"Farbgebung, Symbole, Anordnung der Funktionen auf dem Bildschirm, Strukturierung, Tooltips, Online-Hilfe, Menübaum.",""),(ERG,"LH 11.3 «Gestaltung der Bedienoberfläche».","LH S. 212")]),
  ("3a","Voll-/Halbduplex",[(WF,"Halbduplex: Daten fliessen abwechselnd in beide Richtungen, nicht gleichzeitig. Vollduplex: gleichzeitig in beide Richtungen.","")]),
@@ -194,7 +194,7 @@ TEIL_B=[
  ("3f","Autonegotiation / Auto-Sensing",[(WF,"Zwei verbundene Ports handeln selbständig die höchste gemeinsame Geschwindigkeit und das Duplex-Verfahren aus.",""),(ERG,"LH 5.2.4.","LH S. 93")]),
  ("3g","Auto-Crossover",[(WF,"Die Geräte erkennen die Belegung und tauschen Sende-/Empfangspaar selbst (Auto-MDI/MDI-X), sodass gekreuzte und ungekreuzte Kabel funktionieren. Standard IEEE 802.3ab (im Antwortblatt Tippfehler «803.2ab»).","")]),
 ]),
-("WF53-56","Wiederholungsfragen Lektion 53–56 (L57)","Nur das Fragenblatt liegt vor; alle Antworten sind ergänzt.",[
+("WH53-56","Wiederholungsfragen Lektion 53–56 (L57)","Nur das Fragenblatt liegt vor; alle Antworten sind ergänzt.",[
  ("1","Was ist AKS und was ist der Nutzen?",[(ERG,"AKS = Anlage-Kennzeichnungs-Schema: einheitliche, projektweit verbindliche Kennzeichnung aller Geräte, Sensoren, Aktoren und Signalleitungen einer Anlage (Gerätetyp nach EN 81346-2, z. B. BT = Temperaturfühler; Aufbau vom Groben zum Feinen, z. B. FS02:TD01:BT:02:ÖF). Nutzen: alle sprechen vom gleichen Gerät/Signal, jede Kennzeichnung ist eindeutig, Doppelvergaben werden fast unmöglich, bei Alarm oder Störung wird das defekte Teil schneller gefunden.","LH 11.6, S. 222–225")]),
  ("2","Wichtigste Anwendungen der OPC-Spezifikationen und ihre Aufgabe?",[(ERG,"OPC DA (Data Access): aktuelle Prozesswerte lesen, schreiben, beobachten. OPC AE (Alarms & Events): Alarme und Ereignisse sicher und schnell übertragen, Grenzwertüberwachung, Quittierung. OPC HDA (Historical Data Access): historische Daten sammeln, auswerten und liefern (Trends, Read/Update/Annotation/Playback). In OPC UA aufgegangen als DA, AC (Alarms & Conditions), HA (Historical Access) und Programs.","LH 12.2.2, S. 234–235; 12.3.4")]),
  ("3","Unterschied COM und DCOM?",[(ERG,"COM (Component Object Model): Kommunikation zwischen Prozessen auf demselben Rechner (Client erhält Pointer auf eine Funktionstabelle des Servers). DCOM (Distributed COM): zwischen Prozessen auf verschiedenen Rechnern; Funktionsaufrufe übers Netz per Remote Procedure Call (RPC über UDP). Nachteile: DCOM kaum durch Firewalls, beide nur unter Windows.","LH 12.2.1, S. 232")]),

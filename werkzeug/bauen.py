@@ -50,6 +50,7 @@ imgs = open(os.path.join(CACHE, 'imgs.json')).read()
 stand = datetime.date.today().strftime('%d.%m.%Y')
 for k, v in {'__TITEL__': CFG['titel'], '__VERSION__': VERSION, '__STAND__': stand, '__REPO__': REPO}.items():
     t = t.replace(k, v)
+t = t.replace('__RECHNER__', open(os.path.join(ROOT, 'werkzeug', 'rechner.html'), encoding='utf-8').read())
 t = t.replace('__DATA__', data).replace('__IMGS__', imgs)
 os.makedirs(DIST, exist_ok=True)
 out = os.path.join(DIST, CFG.get('dateiname', 'Nachschlagewerk') + '.html')

@@ -6,6 +6,7 @@ CFG=json.load(open(os.path.join(Q,'dokumente.json'),encoding='utf-8'))
 def did(e): return re.sub(r'[^A-Za-z0-9_-]','_',os.path.splitext(e['datei'])[0])
 META={did(e):(e['name'],e['kuerzel'],e['art']) for e in CFG['dokumente']}
 FIXCH={did(e):e.get('kapitel') for e in CFG['dokumente']}
+KAT={did(e):e.get('kategorie','') for e in CFG['dokumente']}
 ORDER=list(META)
 def fold(s):  # 1:1 char fold for search
     out=[]
@@ -59,7 +60,7 @@ for di,id in enumerate(ORDER):
     name,short,kind=META[id]; pages=parse(id)
     imgs=sorted(glob.glob(f'{N}/img/{id}/p-*.webp'))
     assert len(imgs)==len(pages),(id,len(imgs),len(pages))
-    D=dict(n=name,k=short,kind=kind,pages=[],g0=gpage,id=id)
+    D=dict(n=name,k=short,kind=kind,pages=[],g0=gpage,id=id,kat=KAT.get(id,''))
     prow=[rows_of(p) for p in pages]
     # printed page labels
     for pi,p in enumerate(pages):
