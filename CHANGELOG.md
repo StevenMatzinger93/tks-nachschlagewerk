@@ -1,5 +1,18 @@
 # Änderungen
 
+## 1.4.0 – 17.12.2026
+
+Alle Aufgaben sind gelöst, und neue Versionen werden deutlich angezeigt.
+
+- Praktische Aufgaben im Lehrheft (4.5, 7.5, 8.7, 9.4, 10.4, 12.4, 13.2, 14.3, 14.5): je eine Seite «Lösungsvorschlag» direkt nach der Aufgabe, mit ST-Code, Tabellen und Kontrollpunkten; im Inhaltsverzeichnis und in der Suche als eigener Abschnitt
+- Aufgabenblätter L10 und L16: Hinweis bei jeder Aufgabe und Lösungsseiten mit vollständigem Code direkt nach dem Blatt
+- Aufgabenblatt L18: alle Antworten im freien Feld unter den Fragen; L33: Lösung direkt neben jedem Bild
+- Wireshark-Unterlage: Lösung zur Lernaufgabe (Unterschied DOS-Befehl/Online-Tool, erwartete Telegramme)
+- Lösungsheft erweitert um Teil C (Aufgabenblätter, Wireshark) und Teil D (praktische Aufgaben), jetzt 28 Seiten
+- Neue Version verfügbar? Ein deutlicher Hinweis oben mit Knopf «Jetzt herunterladen» (auch in der HTML-Datei im Browser)
+- Eingefügte Lehrheft-Seiten tragen die Seitenzahl der Vorseite mit «a» (z. B. 155a); Sprung über «LH-Seite» bleibt korrekt
+- README überarbeitet: Übersicht, was gelöst ist, neue Bilder
+
 ## 1.3.0 – 17.12.2026
 
 Neue Quelle: Prüfung 3 mit Lösungen.

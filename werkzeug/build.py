@@ -66,7 +66,7 @@ for di,id in enumerate(ORDER):
         lab=''
         for r in prow[pi]:
             if r['y']<60:
-                m=re.search(r'\|\s*(\d+)\s*$',r['t'])
+                m=re.search(r'\|\s*(\d+[a-z]?)\s*$',r['t'])   # 156a = eingefügte Lösungsseite
                 if m: lab=m.group(1)
         if kind!='lh': lab=str(pi+1)
         D['pages'].append(dict(r=round(p['H']/p['W'],4),l=lab or ('U'+str(pi+1))))
@@ -87,8 +87,11 @@ for di,id in enumerate(ORDER):
     if kind=='lh':
         offs=collections.Counter(pi-int(p['l']) for pi,p in enumerate(D['pages']) if p['l'].isdigit())
         LHOFF=offs.most_common(1)[0][0] if offs else 1
+        labmap={}
+        for pi,p in enumerate(D['pages']):
+            if p['l'].isdigit(): labmap.setdefault(p['l'],pi)
         for e in tocE:
-            pi=e['p']+LHOFF; y=None
+            pi=labmap.get(str(e['p']),e['p']+LHOFF); y=None   # über die gedruckte Seitenzahl (robust bei eingefügten Seiten)
             for cand in (pi,pi+1,pi-1):
                 if not 0<=cand<len(pages): continue
                 for r in prow[cand]:
@@ -99,6 +102,14 @@ for di,id in enumerate(ORDER):
             if y is None:
                 report['heading_notfound'].append(e['num']+' '+e['t']); y=0; pi=e['p']+LHOFF
             secs.append(dict(p=pi,y=y,num=e.get('disp',e['num']),t=e['t'],lvl=e['lvl'],ch=e['ch'],toc=1))
+        # eingefügte Lösungsvorschläge zu den praktischen Aufgaben
+        for pi,rs in enumerate(prow):
+            for k,r in enumerate(rs):
+                m=re.match(r'^Lösungsvorschlag (\d+(?:\.\d+)+) [–-] (.*)',r['t'])
+                if m and r['y']<140:
+                    t=m.group(2)
+                    if k+1<len(rs) and abs(rs[k+1]['h']-r['h'])<0.6 and rs[k+1]['y']-r['y']<1.6*r['h']: t+=' '+rs[k+1]['t']
+                    secs.append(dict(p=pi,y=r['y']-0.5,num='',t=f"Lösungsvorschlag {m.group(1)}: {t}",lvl=2+m.group(1).count('.'),ch=m.group(1).split('.')[0]))
         # Aufgaben in Lösungsvorschlägen
         sol=[s for s in secs if s['lvl']==1 and re.search(r'L(ö|oe)sung',s['t'])]
         start16=sol[0]['p'] if sol else len(pages)

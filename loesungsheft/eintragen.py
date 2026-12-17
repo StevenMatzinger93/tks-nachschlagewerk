@@ -9,6 +9,8 @@ Lehrheft:    Lösungen stehen unter jeder Lernfrage. Reicht der Platz nicht, wir
              nach unten geschoben (falls nötig auf die folgende leere Seite).
 Wiederholungsfragen: Lösungen stehen im freien Feld unter jeder Frage.
 Die Texte kommen aus loes_content.py (gleiche Quelle wie das Lösungsheft).
+Danach: Aufgabenblätter, Wireshark-Lernaufgabe und praktische Aufgaben (aufgaben_eintragen.py,
+Inhalt aus aufgaben_content.py). Immer das ganze Skript laufen lassen: es startet bei den Originalen.
 """
 import os, re, sys
 import pymupdf as fitz
@@ -310,4 +312,6 @@ def wiederholungsfragen():
 
 if __name__ == '__main__':
     lehrheft(); wiederholungsfragen()
+    import aufgaben_eintragen          # Aufgabenblätter, Wireshark und praktische Aufgaben im Lehrheft
+    aufgaben_eintragen.aufgabenblaetter(); aufgaben_eintragen.lehrheft_praxis(); aufgaben_eintragen.warnungen()
     print('\nWARNUNGEN:' if WARN else '\nKeine Warnungen.'); [print(' -', x) for x in WARN]

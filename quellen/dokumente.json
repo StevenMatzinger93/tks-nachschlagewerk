@@ -7,13 +7,13 @@
   "dokumente": [
     {
       "datei": "00_Lehrheft_TKS.pdf",
-      "name": "Lehrheft Technische Kommunikationssysteme",
+      "name": "Lehrheft Technische Kommunikationssysteme · mit Lösungen",
       "kuerzel": "LH",
       "art": "lh"
     },
     {
       "datei": "01_Loesungsheft_TKS.pdf",
-      "name": "Lösungsheft – alle Lehrheft- und Wiederholungsfragen (ergänzt)",
+      "name": "Lösungsheft – alle Fragen, Aufgabenblätter und praktischen Aufgaben",
       "kuerzel": "LÖS",
       "art": "loes"
     },
@@ -31,7 +31,7 @@
     },
     {
       "datei": "L10_Aufgaben.pdf",
-      "name": "Aufgaben L10 – Flanken, CASE (ST)",
+      "name": "Aufgaben L10 – Flanken, CASE, FB (ST) · mit Lösungen",
       "kuerzel": "A-L10",
       "art": "auf"
     },
@@ -49,7 +49,7 @@
     },
     {
       "datei": "L16_Aufgaben.pdf",
-      "name": "Aufgaben L16 – Loop, Taskzeit (ST)",
+      "name": "Aufgaben L16 – Loop, Taskzeit, FirstScan, Lauflicht (ST) · mit Lösungen",
       "kuerzel": "A-L16",
       "art": "auf"
     },
@@ -61,13 +61,13 @@
     },
     {
       "datei": "L18_Aufgaben.pdf",
-      "name": "Aufgaben L18 – MAC/IP-Adresse",
+      "name": "Aufgaben L18 – MAC/IP-Adresse, Subnetz · mit Lösungen",
       "kuerzel": "A-L18",
       "art": "auf"
     },
     {
       "datei": "L21_Netzwerkanalyse_Wireshark.pdf",
-      "name": "Netzwerkanalyse mit Wireshark (Kap. 5.7, L21)",
+      "name": "Netzwerkanalyse mit Wireshark (Kap. 5.7, L21) · mit Lösungen",
       "kuerzel": "WS",
       "art": "ws",
       "kapitel": "5"
@@ -98,7 +98,7 @@
     },
     {
       "datei": "L33_Aufgaben.pdf",
-      "name": "Aufgaben L33 – PROFIdrive Applikationsklassen",
+      "name": "Aufgaben L33 – PROFIdrive Applikationsklassen · mit Lösungen",
       "kuerzel": "A-L33",
       "art": "auf"
     },

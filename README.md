@@ -9,6 +9,12 @@ der Systemtechniker-Weiterbildung – gemacht für die Open-Book-Prüfung.
 
 <p align="center">
 <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/StevenMatzinger93/tks-nachschlagewerk?label=Neueste%20Version&style=for-the-badge&color=c2410c" alt="Neueste Version"></a>
+<img src="https://img.shields.io/badge/Windows-exe-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
+<img src="https://img.shields.io/badge/offline-ohne%20Internet-2e7d32?style=for-the-badge" alt="Offline">
+</p>
+
+<p align="center">
+🔎 Volltextsuche über alles &nbsp;·&nbsp; 📘 Lehrheft originalgetreu &nbsp;·&nbsp; ✅ Lösungen direkt bei jeder Frage und Aufgabe &nbsp;·&nbsp; 💻 Windows-App oder HTML
 </p>
 
 ---
@@ -18,7 +24,7 @@ der Systemtechniker-Weiterbildung – gemacht für die Open-Book-Prüfung.
 > Du brauchst **kein GitHub-Konto** und musst **nichts installieren**.
 
 1. **Hier klicken:** 👉 **[Neueste Version öffnen](../../releases/latest)**
-2. Ganz unten bei **«Assets»** auf **`TKS_Nachschlagewerk.exe`** klicken. Der Download startet (ca. 37 MB).
+2. Ganz unten bei **«Assets»** auf **`TKS_Nachschlagewerk.exe`** klicken. Der Download startet (ca. 44 MB).
 3. Die Datei an einen Ort deiner Wahl verschieben (z. B. Desktop oder USB-Stick) und **doppelklicken**.
 
 Fertig – das Nachschlagewerk öffnet sich in einem eigenen Fenster und funktioniert **ohne Internet**.
@@ -93,20 +99,33 @@ Bei **leerem Suchfeld** zeigt die linke Seite das **Inhaltsverzeichnis** des Leh
 
 ## 📚 Was ist drin?
 
-| Kürzel | Dokument |
+| Kürzel | Dokument | Lösungen |
+|---|---|---|
+| **LH** | Lehrheft Technische Kommunikationssysteme (sfb) | ✅ blau unter jeder Lernfrage · ✅ eigene Lösungsseite nach jeder praktischen Aufgabe |
+| **LÖS** | Lösungsheft: alles an einem Ort (Teil A Lehrheft-Fragen, B Wiederholungsfragen, C Aufgabenblätter, D praktische Aufgaben) | ✅ |
+| **WF…** | Wiederholungsfragen L05 – L57 | ✅ im Feld unter jeder Frage |
+| **A-L10, A-L16** | Aufgabenblätter ST-Programmierung (Flanken, CASE, FB, Loop, Taskzeit, Lauflicht) | ✅ Hinweis bei jeder Aufgabe + Lösungsseiten mit Code |
+| **A-L18, A-L33** | Aufgabenblätter MAC/IP/Subnetz und PROFIdrive-Applikationsklassen | ✅ direkt auf dem Blatt |
+| **WS** | Netzwerkanalyse mit Wireshark (Kap. 5.7) inkl. Lernaufgabe | ✅ Lösungsseite am Schluss |
+| **CODE-L42** | Programmcode openTCPcom (Lösung zur praktischen Aufgabe 10.4) | – |
+| **P3** | Prüfung 3 (Vorlage, rekonstruiert) mit allen 13 Aufgaben | ✅ |
+
+![Lösungen direkt bei den Fragen](docs/screenshot_loesungen.jpg)
+
+### ✅ Was ist gelöst?
+
+| Bereich | Umfang |
 |---|---|
-| **LH** | Lehrheft Technische Kommunikationssysteme (sfb) |
-| **LÖS** | Lösungsheft – alle Fragen aus dem Lehrheft und alle Wiederholungsfragen mit Antworten |
-| **WF…** | Wiederholungsfragen L05 – L57 (mit Antwortblättern, soweit vorhanden) |
-| **A-L…** | Aufgabenblätter L10, L16, L18, L33 |
-| **WS** | Netzwerkanalyse mit Wireshark (Kap. 5.7) |
-| **CODE-L42** | Programmcode openTCPcom (offene TCP-Kommunikation) |
+| Lernfragen im Lehrheft | alle 14 Abschnitte (1.1.3 bis 12.1.5), 72 Fragen |
+| Praktische Aufgaben im Lehrheft | alle 9: 4.5, 7.5, 8.7, 9.4, 10.4, 12.4, 13.2, 14.3, 14.5 |
+| Wiederholungsfragen | alle 14 Blätter L05 – L57, 64 Fragen |
+| Aufgabenblätter | L10 (4), L16 (5), L18 (2 mit 7 Teilfragen), L33 (3) |
+| Wireshark-Lernaufgabe | beide Teile |
+| Prüfung 3 (Vorlage) | alle 13 Aufgaben |
 
-Die vollständige Liste steht in [`quellen/dokumente.json`](quellen/dokumente.json), die Änderungen pro Version im [CHANGELOG](CHANGELOG.md).
+Kapitel 13 (MQTT) und 14 (Web-Technologie) haben im Lehrheft keine Lernfragen, nur die praktischen Aufgaben 13.2, 14.3 und 14.5 – diese sind gelöst.
 
-**Lösungen direkt bei den Fragen:** Im Lehrheft und auf den Wiederholungsfragen-Blättern steht die Lösung **blau unter jeder Frage**. Das Lösungsheft (LÖS) fasst alle Fragen und Antworten zusätzlich an einem Ort zusammen.
-
-**Zum Lösungsheft:** Jede Antwort ist markiert – **LH-Lösung** (aus dem Lehrheft, Kap. 16), **WF-Antwort** (Antwortblatt) oder **Ergänzt** (zusätzlich erarbeitet, mit Fundstelle im Lehrheft; «nicht im LH» = allgemeines Fachwissen). Ergänzte Antworten bitte selbst kurz gegenprüfen.
+**Herkunft der Lösungen:** Jede Antwort ist markiert – **LH-Lösung** (aus dem Lehrheft, Kap. 16), **WF-Antwort** (Antwortblatt) oder **Ergänzt** bzw. **Lösungsvorschlag** (zusätzlich erarbeitet). Die Lösungsvorschläge zu den Aufgabenblättern und praktischen Aufgaben stammen nicht aus dem Lehrmittel: bitte vor der Prüfung kurz gegenprüfen. Die vollständige Liste der Dokumente steht in [`quellen/dokumente.json`](quellen/dokumente.json), die Änderungen pro Version im [CHANGELOG](CHANGELOG.md).
 
 ### Grenzen
 
@@ -117,9 +136,11 @@ Die vollständige Liste steht in [`quellen/dokumente.json`](quellen/dokumente.js
 
 ## 🔄 Neue Version?
 
-Die App prüft beim Start (falls Internet vorhanden), ob es eine neuere Version gibt, und zeigt unten rechts einen Hinweis **«Neue Version verfügbar»**. Einfach die neue exe herunterladen und die alte löschen.
+Das Nachschlagewerk prüft beim Start (falls Internet vorhanden), ob es eine neuere Version gibt. Wenn ja, erscheint **oben ein oranger Hinweis «Neue Version … ist verfügbar»** mit dem Knopf **«Jetzt herunterladen»**.
 
-Alle Versionen: **[Releases](../../releases)**
+> **Wichtig:** Die exe aktualisiert sich **nicht von selbst**. Lade die neue exe herunter und ersetze damit die alte – sonst siehst du weiterhin den alten Stand. Welche Version du gerade offen hast, steht oben links neben dem Titel (z. B. *v1.4.0*).
+
+Alle Versionen mit Änderungen: **[Releases](../../releases)**
 
 ---
 
