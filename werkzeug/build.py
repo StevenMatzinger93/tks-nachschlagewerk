@@ -153,7 +153,7 @@ for di,id in enumerate(ORDER):
                 unsure = mh<body*1.12 and not re.match(r'(Lösung|Antwort)',tr['t'])
                 ptitle=tr['t'][:90]
                 secs.append(dict(p=pi,y=-1,num='',t=ptitle,lvl=2,ch=None,pagehead=1,unsure=unsure))
-            ans = any(re.match(r'^(Antworten|Lösung)',r['t']) for r in cand[:3])
+            ans = any(re.match(r'^(Antworten|Lösung)(?!en$)',r['t']) for r in cand[:3])
             for r in cand:
                 t=r['t']
                 m=re.match(r'^(\d{1,2})[\.\)]\s+(.*)',t)
@@ -163,6 +163,9 @@ for di,id in enumerate(ORDER):
                     secs.append(dict(p=pi,y=r['y']-0.5,num=m3.group(1),t=m3.group(2),lvl=2+m3.group(1).count('.'),ch=None))
                 elif (m and r['x']<100) or m2:
                     mm=m or m2; q=re.sub(r'(\s+\d)+\s*$','',mm.group(2))[:70]
+                    if m2 and re.fullmatch(r'\d+(?:[.,]\d)?\s*Pkt\.?',q.strip()):   # Prüfungsblatt: Punkte statt Titel -> erste Zeile der Aufgabe
+                        nx=sorted((z for z in cand if z['y']>r['y']+1 and not re.fullmatch(r'\d+(?:[.,]\d)?\s*Pkt\.?',z['t'].strip())),key=lambda z:z['y'])
+                        q=nx[0]['t'][:70] if nx else ''
                     lab=('Antwort' if ans else ('Lösung Aufgabe' if (m2 and ans) else 'Aufgabe' if kind!='wf' else 'Frage'))
                     if m2: lab='Lösung Aufgabe' if ans else 'Aufgabe'
                     secs.append(dict(p=pi,y=r['y']-0.5,num='',t=f"{lab} {mm.group(1)}"+(f": {q}" if q else ''),lvl=3,ch=None,task=1))
@@ -172,7 +175,9 @@ for di,id in enumerate(ORDER):
         if x['unsure']:
             onp=[z for z in secs if z['p']==x['p'] and z['num']]
             prev=[z for z in secs[:k] if not z.get('pagehead')]
+            top=[z for z in secs if z['p']==x['p'] and z.get('task') and z['y']<200]   # Aufgabe beginnt oben auf der Seite
             if onp: x['t']=onp[0]['num']+' '+onp[0]['t']
+            elif top: x['t']=top[0]['t']
             elif prev: x['t']='Fortsetzung: '+((prev[-1]['num']+' ') if prev[-1]['num'] else '')+prev[-1]['t']
             report['titles_unsure'].append(f"{short} S.{x['p']+1}: {x['t']}")
         TITLES.append(dict(d=di,p=x['p'],y=0,t=x['t'],kind='Seite'))

@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.3.0 – 17.12.2026
+
+Neue Quelle: Prüfung 3 mit Lösungen.
+
+- Prüfung 3 (Vorlage) mit allen 13 Aufgaben und Lösungen nach Lehrheft als eigene Quelle «P3»; Grafiken (IRT-Intervalle, DCOM-Verbund, NAT-Sequenzdiagramm) sind ausgefüllt, jede Lösung nennt den Abschnitt im Lehrheft
+- Prüfungsblätter: Aufgabentitel zeigen den Anfang der Frage statt der Punktzahl, Seitentitel die Aufgabe, die oben auf der Seite beginnt
+
 ## 1.2.0 – 15.12.2026
 
 Die Suche findet mehr.

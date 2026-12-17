@@ -144,6 +144,12 @@
       "name": "Wiederholungsfragen Lektion 53–56, nur Fragen (L57)",
       "kuerzel": "WF53-56",
       "art": "wf"
+    },
+    {
+      "datei": "P3_Pruefung_3_Loesungen.pdf",
+      "name": "Prüfung 3 mit Lösungen (Vorlage, rekonstruiert)",
+      "kuerzel": "P3",
+      "art": "auf"
     }
   ]
 }
