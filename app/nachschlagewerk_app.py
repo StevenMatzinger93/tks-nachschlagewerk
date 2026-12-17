@@ -41,6 +41,21 @@ def im_browser_oeffnen(html):
     webbrowser.open("file:///" + ziel.replace("\\", "/"))
 
 
+def versionierte_seite(html, eigene):
+    stamm = HTML_NAME[:-5]
+    ziel = os.path.join(os.path.dirname(html), f"{stamm}_v{eigene}_{os.path.getsize(html)}.html")
+    if os.path.exists(ziel):
+        return ziel
+    try:
+        os.replace(html, ziel)          # im entpackten Ordner der exe: sofort, ohne Kopie
+    except OSError:
+        try:
+            shutil.copyfile(html, ziel)
+        except OSError:
+            return html
+    return ziel
+
+
 def main():
     html = resource(HTML_NAME)
     eigene = version()
@@ -54,8 +69,11 @@ def main():
     try:
         import webview
 
+        # Eigener Dateiname pro Version: WebView2 speichert Seiten zwischen (pywebview nutzt immer
+        # denselben lokalen Port). Mit gleichem Namen zeigte eine neue exe sonst den alten Inhalt.
+        seite = versionierte_seite(html, eigene)
         window = webview.create_window(
-            f"{TITEL} – v{eigene}", url=html, js_api=Api(), width=1400, height=900, min_size=(900, 600)
+            f"{TITEL} – v{eigene}", url=seite, js_api=Api(), width=1400, height=900, min_size=(900, 600)
         )
         # Der Hinweis auf neue Versionen kommt seit v1.4.0 aus der HTML-Seite selbst (funktioniert auch im Browser).
         webview.start(gui="edgechromium", private_mode=False)

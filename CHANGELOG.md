@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.5.1 – 17.12.2026
+
+Korrektur: Die exe zeigt jetzt wirklich den neuen Inhalt.
+
+- Die Windows-App zeigte nach einem Update teilweise noch den Inhalt einer alten Version (z. B. v1.0.0 links oben, obwohl im Fenstertitel v1.5.0 stand). Ursache war der Zwischenspeicher von WebView2. Jede Version wird jetzt unter einem eigenen Namen geladen, dadurch erscheint immer der aktuelle Inhalt.
+
 ## 1.5.0 – 17.12.2026
 
 Alle drei Prüfungen mit Musterlösung, Dateien nach Kategorie geordnet, neuer Reiter «Rechner».
