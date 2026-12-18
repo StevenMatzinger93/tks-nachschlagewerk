@@ -1,74 +1,118 @@
 <!-- Reiter «Rechner»: wird von bauen.py anstelle von __RECHNER__ in template.html eingesetzt -->
 <style>
 #app.calc aside,#app.calc #viewer{display:none}
-#rechner{display:none;grid-column:1/3;overflow:auto;background:#f4f3f1;padding:14px 18px 60px}
+#rechner{display:none;grid-column:1/3;overflow:auto;background:#f4f3f1;padding:18px 22px 80px}
 #app.calc #rechner{display:block}
 header .tabs{display:flex;gap:4px}
 header .tabs button{font-weight:600}
 header .tabs button.on{background:#c2410c;border-color:#c2410c}
 #app.calc header .grp:not(.tabs){display:none}
-.rk-intro{max-width:1400px;margin:0 auto 10px;color:#444;font-size:13px}
-.rk-nav{max-width:1400px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:6px}
-.rk-nav a{font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px 10px;cursor:pointer;color:#333;text-decoration:none}
-.rk-nav a:hover{border-color:var(--acc);color:var(--acc)}
-.rk-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;align-items:start}
-.rk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.rk h3{margin:0 0 2px;font-size:15px}
-.rk .lh{font-size:11.5px;color:var(--mut);margin-bottom:8px}
+.rk-wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.rk-intro{color:#333;font-size:15px;line-height:1.5;margin:0 0 16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.rk-nav{position:sticky;top:0;display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.rk-nav .t{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:2px 6px 6px}
+.rk-nav a{font-size:14px;padding:6px 8px;border-radius:6px;cursor:pointer;color:#333;text-decoration:none;line-height:1.25}
+.rk-nav a:hover{background:#fff3e8;color:var(--acc)}
+.rk-grid{display:flex;flex-direction:column;gap:22px;counter-reset:rk}
+.rk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 26px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:15px;line-height:1.5;counter-increment:rk;scroll-margin-top:8px}
+.rk h3{margin:0 0 4px;font-size:22px;text-transform:none;letter-spacing:0;color:#1f2328}
+.rk h3::before{content:counter(rk) " · ";color:var(--acc)}
+.rk .lh{font-size:13px;color:var(--mut);margin-bottom:12px}
 .rk .lh b{color:var(--acc);font-weight:600}
-.rk .in{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;align-items:center;margin-bottom:8px;font-size:13px}
-.rk .in input,.rk .in select{padding:5px 7px;border:1px solid #bbb;border-radius:5px;font-size:14px;width:100%;font-family:inherit}
+.rk .th{border-left:4px solid #fdba74;background:#fffaf3;border-radius:0 8px 8px 0;padding:10px 16px;margin:0 0 10px}
+.rk .th p{margin:6px 0}
+.rk .fm{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:14px;background:#fff;border:1px solid #f1d9b8;border-radius:6px;padding:8px 12px;margin:8px 0;line-height:1.6}
+.rk .use{font-size:14.5px;color:#333;margin:0 0 14px;padding:0 2px}
+.rk .rh{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);border-top:1px solid var(--line);padding-top:14px;margin-bottom:10px}
+.rk .in{display:grid;grid-template-columns:230px minmax(0,460px);justify-content:start;gap:9px 14px;align-items:center;margin-bottom:14px;font-size:15px}
+.rk .in input,.rk .in select{padding:8px 10px;border:1px solid #aaa;border-radius:6px;font-size:16px;width:100%;font-family:inherit}
 .rk .in input:focus{outline:2px solid #fdba74;border-color:var(--acc)}
-.rk table{border-collapse:collapse;width:100%;font-size:13px}
-.rk td,.rk th{padding:3px 6px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-.rk th{color:var(--mut);font-weight:500;white-space:nowrap;width:1%}
+.rk table{border-collapse:collapse;width:100%;font-size:15px}
+.rk td,.rk th{padding:6px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.rk th{color:#555;font-weight:500;white-space:nowrap;width:1%}
 .rk td{font-variant-numeric:tabular-nums}
-.rk .mono{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;letter-spacing:.2px}
-.rk .net{color:#c2410c;font-weight:700}.rk .host{color:#1d4ed8}
-.rk .err{color:#b91c1c;font-size:13px;margin:4px 0}
+.rk .mono{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:14.5px;letter-spacing:.3px}
+.rk .net{color:#c2410c;font-weight:700}.rk .host{color:#1d4ed8;font-weight:600}
+.rk .err{color:#b91c1c;font-size:15px;margin:6px 0}
 .rk .ok{color:#15803d;font-weight:600}
-.rk .note{font-size:12px;color:#555;margin-top:6px}
-.rk .btnrow{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
-.rk .btnrow button{font-size:12px;padding:3px 8px;border:1px solid #bbb;background:#f7f7f7;border-radius:5px;cursor:pointer}
+.rk .note{font-size:13.5px;color:#555;margin-top:8px}
+.rk .btnrow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.rk .btnrow button{font-size:14px;padding:6px 12px;border:1px solid #aaa;background:#f7f7f7;border-radius:6px;cursor:pointer}
 .rk .btnrow button:hover{border-color:var(--acc);color:var(--acc)}
-.rk .bits{display:grid;grid-template-columns:repeat(2,1fr);gap:1px 10px;font-size:12.5px}
-.rk .bits label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.rk .bits{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 18px;font-size:14.5px;margin-bottom:10px}
+.rk .bits label{display:flex;gap:7px;align-items:center;cursor:pointer}
 .rk .bits .on{font-weight:600}
-.rk .steps{font-size:12.5px;background:#f8fafc;border-left:3px solid #94a3b8;padding:5px 8px;margin-top:6px}
-.rk .steps div{margin:1px 0}
-.rk .list{max-height:240px;overflow:auto;margin-top:6px}
+.rk .steps{font-size:14.5px;background:#f8fafc;border-left:4px solid #94a3b8;border-radius:0 6px 6px 0;padding:8px 12px;margin-top:10px;overflow-x:auto}
+.rk .steps div{margin:2px 0}
+.rk .list{max-height:420px;overflow:auto;margin-top:8px}
+@media(max-width:900px){.rk-wrap{grid-template-columns:1fr}.rk-nav{position:static;flex-direction:row;flex-wrap:wrap}.rk-nav .t{width:100%}.rk .in{grid-template-columns:1fr}.rk .bits{grid-template-columns:1fr}}
 </style>
 <section id="rechner">
-  <div class="rk-intro"><b>Rechner</b> für die Rechnungen aus dem Lehrheft. Alles läuft offline; die Ergebnisse aktualisieren sich beim Tippen. Die Verweise <b style="color:#c2410c">LH …</b> zeigen, wo die Grundlagen im Lehrheft stehen.</div>
-  <div class="rk-nav" id="rknav"></div>
+ <div class="rk-wrap">
+  <nav class="rk-nav" id="rknav"><div class="t">Rechner</div></nav>
+  <div>
+  <div class="rk-intro"><b>Rechner mit Erklärung.</b> Jeder Rechner steht für sich: zuerst kurz die Theorie (was ist das, welche Formel gilt, wozu braucht man es), dann die Eingabe und das Ergebnis mit Rechenweg. Alles läuft offline, die Ergebnisse ändern sich beim Tippen. Die Verweise <b style="color:#c2410c">LH …</b> zeigen, wo das Thema im Lehrheft steht. Links springst du direkt zu einem Rechner.</div>
   <div class="rk-grid">
 
   <div class="rk" id="rk-ip"><h3>IP-Adresse &amp; Subnetz</h3><div class="lh"><b>LH 5.3.6–5.4</b> Netz- und Hostanteil, Subnetzmaske (UND-Verknüpfung), Broadcast</div>
+    <div class="th"><p><b>Was ist das?</b> Eine IPv4-Adresse ist 32 Bit lang und wird als vier Zahlen von 0 bis 255 geschrieben (vier Oktette). Sie besteht aus zwei Teilen: Der <span class="net">Netzanteil</span> sagt, in welchem Netz ein Gerät ist, der <span class="host">Hostanteil</span> sagt, welches Gerät es in diesem Netz ist. Wo die Grenze liegt, bestimmt die <b>Subnetzmaske</b>: Alle Bits des Netzanteils sind in der Maske 1. Die Kurzschreibweise <b>/24</b> (Präfix) nennt einfach die Anzahl dieser 1-Bits; /24 ist dasselbe wie 255.255.255.0.</p>
+<div class="fm">Netzadresse = IP UND Maske (alle Hostbits 0) &nbsp;·&nbsp; Broadcast = alle Hostbits 1 &nbsp;·&nbsp; nutzbare Hosts = 2<sup>Hostbits</sup> − 2</div>
+<p><b>Wozu braucht man das?</b> Zwei Geräte können nur direkt miteinander reden, wenn sie die gleiche Netzadresse haben. Liegt das Ziel in einem anderen Netz, geht das Paket an den Router (Gateway). Die Netzadresse und die Broadcast-Adresse dürfen keinem Gerät gegeben werden, deshalb «− 2».</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst eine IP-Adresse mit Maske oder Präfix ein. Der Rechner zeigt Netzadresse, Broadcast, erste und letzte nutzbare Adresse, die Anzahl Hosts und die UND-Verknüpfung in Binärschreibweise. Mit einer Ziel-IP prüft er zusätzlich, ob beide Geräte im gleichen Netz liegen.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>IP-Adresse</label><input id="ip_a" value="192.168.10.1/27" placeholder="192.168.1.25 oder 192.168.1.25/24">
       <label>Maske / Präfix</label><input id="ip_m" placeholder="leer = aus /Präfix · z. B. 255.255.255.0 oder 24">
       <label>Ziel-IP (optional)</label><input id="ip_z" placeholder="liegt sie im gleichen Netz?"></div>
     <div id="ip_out"></div></div>
 
   <div class="rk" id="rk-range"><h3>Range-Notation → Präfix-Notation</h3><div class="lh"><b>LH 5.3.7</b> Angabe des IP-Adressbereichs (Range- und Präfix-Notation)</div>
+    <div class="th"><p><b>Was ist das?</b> Ein Adressbereich lässt sich auf zwei Arten angeben. Die <b>Range-Notation</b> nennt die tiefste und die höchste Adresse (192.168.10.192 – 192.168.10.255). Die <b>Präfix-Notation</b> nennt die Netzadresse und die Anzahl Netzbits (192.168.10.192/26). Beide meinen denselben Bereich.</p>
+<div class="fm">Anzahl Adressen = hoch − tief + 1 = 2<sup>Hostbits</sup> &nbsp;·&nbsp; Präfix = 32 − Hostbits</div>
+<p><b>Worauf muss man achten?</b> Ein Bereich passt nur dann in ein einzelnes Präfix, wenn seine Grösse eine Zweierpotenz ist (2, 4, 8, 16 …) und er an einer passenden Grenze beginnt. Man erkennt das binär: Alle Bits, die bei der tiefsten und der höchsten Adresse von links her gleich sind, bilden den Netzanteil.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst die tiefste und die höchste Adresse ein. Der Rechner zählt die Adressen, prüft die Zweierpotenz, zeigt die gemeinsamen Bits und gibt das Präfix mit Maske aus, oder er sagt, warum der Bereich kein einzelnes Netz ist.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Tiefste Adresse</label><input id="rg_a" value="192.168.1.96"><label>Höchste Adresse</label><input id="rg_b" value="192.168.1.111"></div>
     <div id="rg_out"></div></div>
 
   <div class="rk" id="rk-sub"><h3>Subnetze bilden</h3><div class="lh"><b>LH 5.4</b> Bildung von Subnetzen</div>
+    <div class="th"><p><b>Was ist das?</b> Ein grosses Netz wird in mehrere kleinere Subnetze geteilt. Dazu «leiht» man Bits vom Hostanteil und schlägt sie dem Netzanteil zu. Jedes geliehene Bit verdoppelt die Anzahl Subnetze und halbiert ihre Grösse.</p>
+<div class="fm">n geliehene Bits → 2<sup>n</sup> Subnetze &nbsp;·&nbsp; neues Präfix = altes Präfix + n &nbsp;·&nbsp; Hosts pro Subnetz = 2<sup>32 − neues Präfix</sup> − 2</div>
+<p><b>Wozu braucht man das?</b> Man trennt damit zum Beispiel das Büronetz vom Industrienetz, damit Broadcasts aus dem Büro die zeitkritische Anlagenkommunikation nicht stören. Zwischen zwei Subnetzen braucht es immer einen Router.</p>
+<p><b>Beispiel:</b> 192.168.1.0/24 in 4 Subnetze: 2 Bits leihen → /26, je 64 Adressen (62 Hosts): .0, .64, .128, .192.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst das Ausgangsnetz ein und wählst, ob du eine bestimmte Anzahl Subnetze oder eine bestimmte Anzahl Hosts pro Subnetz brauchst. Der Rechner bestimmt die geliehenen Bits und das neue Präfix und listet alle Subnetze mit Netzadresse, Hostbereich und Broadcast auf.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Netz</label><input id="sb_n" value="192.168.1.0/24">
       <label>Aufteilen nach</label><select id="sb_t"><option value="n">Anzahl Subnetze</option><option value="h">Hosts pro Subnetz</option></select>
       <label>Anzahl</label><input id="sb_v" value="4" inputmode="numeric"></div>
     <div id="sb_out"></div></div>
 
   <div class="rk" id="rk-mac"><h3>MAC-Adresse</h3><div class="lh"><b>LH 5.2.2</b> Aufbau der MAC-Adresse: Hersteller- und Adapter-Identifikation, Bits 41/40</div>
+    <div class="th"><p><b>Was ist das?</b> Die MAC-Adresse (Media Access Control) ist die Hardware-Adresse einer Netzwerkschnittstelle. Mit ihr werden die Teilnehmer im lokalen Netz unterschieden (OSI-Schicht 2); auch der Switch merkt sich pro Anschluss die MAC-Adresse. Sie ist 48 Bit lang und wird als sechs Hex-Bytes geschrieben.</p>
+<div class="fm"><span class="net">Byte 1–3: Hersteller-Kennung (OUI)</span>, von der IEEE vergeben &nbsp;·&nbsp; <span class="host">Byte 4–6: Adapter-Nummer</span>, vom Hersteller fortlaufend vergeben</div>
+<p><b>Zwei besondere Bits</b> stehen im ersten Byte: Bit 40 sagt, ob ein einzelnes Gerät (0) oder eine Gruppe (1, Multicast) gemeint ist. Bit 41 sagt, ob die Adresse weltweit eindeutig vom Hersteller stammt (0) oder lokal selbst vergeben wurde (1). FF-FF-FF-FF-FF-FF ist die Broadcast-Adresse an alle.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst eine MAC-Adresse ein (mit Bindestrich, Doppelpunkt oder ohne Trennzeichen). Der Rechner trennt Hersteller- und Adapter-Teil und wertet die Bits 40 und 41 aus.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>MAC-Adresse</label><input id="mac_a" value="00-1B-1B-12-34-56" placeholder="00:1B:1B:12:34:56"></div>
     <div id="mac_out"></div></div>
 
   <div class="rk" id="rk-zahl"><h3>Zahlensysteme</h3><div class="lh">Dezimal · Hexadezimal (16#…) · Binär (2#…) · auch für Steuerwort, Masken, Oktette</div>
+    <div class="th"><p><b>Was ist das?</b> Dieselbe Zahl kann in verschiedenen Zahlensystemen geschrieben werden. <b>Dezimal</b> rechnet mit 10 Ziffern, <b>binär</b> mit 2 (so speichert die Steuerung), <b>hexadezimal</b> mit 16 (0–9, A–F). Hex ist die Kurzschrift für binär: Eine Hex-Ziffer steht für genau 4 Bit.</p>
+<div class="fm">16#047F = 2#0000_0100_0111_1111 = 4·256 + 7·16 + 15 = 1151</div>
+<p><b>Schreibweisen:</b> In CODESYS und Step 7 schreibt man 16#… für Hex und 2#… für Binär, in anderen Sprachen 0x… Negative Zahlen (INT, DINT) werden im Zweierkomplement gespeichert, das oberste Bit ist das Vorzeichen.</p>
+<p><b>Wozu braucht man das?</b> Für Steuer- und Zustandsworte, Subnetzmasken, MAC-Adressen und überall dort, wo einzelne Bits eine Bedeutung haben.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst eine Zahl in beliebiger Schreibweise ein und wählst die Breite (8, 16 oder 32 Bit). Der Rechner zeigt sie dezimal (mit und ohne Vorzeichen), hexadezimal und binär.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Zahl</label><input id="zs_a" value="16#047F" placeholder="1151, 16#47F, 0x47F, 2#0100_0111_1111">
       <label>Breite</label><select id="zs_w"><option value="8">8 Bit (BYTE)</option><option value="16" selected>16 Bit (WORD/INT)</option><option value="32">32 Bit (DWORD/DINT)</option></select></div>
     <div id="zs_out"></div></div>
 
   <div class="rk" id="rk-zeit"><h3>Übertragungszeit eines Telegramms</h3><div class="lh"><b>LH 2.2.5 Aufgabe 3</b> T<sub>Bit</sub> = 1/Bitrate, T<sub>Byte</sub> = 8·T<sub>Bit</sub> · <b>LH 5.2.1</b> Ethernet-Rahmen</div>
+    <div class="th"><p><b>Was ist das?</b> Die Zeit, die ein Telegramm auf der Leitung braucht. Sie hängt nur von der Anzahl Bits und der Bitrate ab. Zu den Nutzdaten kommt immer der Rahmen (Overhead) dazu.</p>
+<div class="fm">T<sub>Bit</sub> = 1 / Bitrate &nbsp;·&nbsp; T<sub>Byte</sub> = 8 · T<sub>Bit</sub> &nbsp;·&nbsp; T<sub>Telegramm</sub> = (Nutzdaten + Overhead) · T<sub>Byte</sub></div>
+<p><b>Ethernet-Rahmen:</b> 26 Byte Overhead = Präambel 7 + Startzeichen 1 + Zieladresse 6 + Quelladresse 6 + Länge/Typ 2 + Prüfsumme 4. Die Nutzdaten müssen mindestens 46 Byte lang sein, kürzere werden aufgefüllt.</p>
+<p><b>Beispiel:</b> 512 Byte Nutzdaten bei 100 Mbit/s: T<sub>Bit</sub> = 10 ns, T<sub>Byte</sub> = 80 ns, (512 + 26) · 80 ns = 43 µs.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst Nutzdaten, Overhead und Bitrate ein. Der Rechner zeigt jeden Rechenschritt bis zur Telegrammdauer und wie viele solche Telegramme pro Sekunde möglich sind.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Nutzdaten [Byte]</label><input id="tz_n" value="512" inputmode="numeric">
       <label>Overhead [Byte]</label><input id="tz_o" value="26" inputmode="numeric" title="Ethernet: Präambel 7 + SFD 1 + Ziel 6 + Quelle 6 + Länge 2 + Prüfsumme 4 = 26 Byte">
       <label>Bitrate</label><select id="tz_r"><option value="10e6">10 Mbit/s</option><option value="100e6" selected>100 Mbit/s</option><option value="1e9">1 Gbit/s</option><option value="12e6">12 Mbit/s (PROFIBUS)</option><option value="x">eigene …</option></select>
@@ -77,6 +121,11 @@ header .tabs button.on{background:#c2410c;border-color:#c2410c}
     <div id="tz_out"></div></div>
 
   <div class="rk" id="rk-eff"><h3>Effizienz einer Übertragung</h3><div class="lh"><b>LH 6.1</b> Effizienz = Nutzdaten / Gesamtdaten · 100 % (Beispiel 1400 Byte → 90 %, 1 Byte → 0.64 %)</div>
+    <div class="th"><p><b>Was ist das?</b> Die Effizienz sagt, welcher Anteil der übertragenen Bytes wirklich Nutzdaten sind. Der Rest sind Protokoll-Header (Ethernet, IP, TCP, Applikation) und die Quittung des Empfängers.</p>
+<div class="fm">Effizienz = Nutzdaten / alle übertragenen Daten · 100 %</div>
+<p><b>Warum ist das wichtig?</b> In der Automation sind die Nutzdaten oft nur wenige Byte gross. Mit TCP/IP ist die Effizienz dann sehr schlecht (1 Byte Nutzdaten → unter 1 %), bei grossen Paketen dagegen gut (1400 Byte → rund 90 %). Deshalb lässt PROFINET RT im Betrieb die TCP/IP-Schichten weg, und Dynamic Frame Packing fasst die Daten mehrerer Geräte in einem Telegramm zusammen.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst die Nutzdaten und die Grösse der einzelnen Header ein. Der Rechner zeigt die Summe aller übertragenen Bytes und die Effizienz in Prozent.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Nutzdaten [Byte]</label><input id="ef_n" value="2" inputmode="numeric">
       <label>Ethernet + IP + TCP [Byte]</label><input id="ef_p" value="72" inputmode="numeric">
       <label>Applikations-Header [Byte]</label><input id="ef_a" value="10" inputmode="numeric">
@@ -84,27 +133,57 @@ header .tabs button.on{background:#c2410c;border-color:#c2410c}
     <div id="ef_out"></div></div>
 
   <div class="rk" id="rk-zyk"><h3>Buszykluszeit: Bitrate oder Verarbeitung?</h3><div class="lh"><b>LH 6.1</b> Einsatz von höheren Datenraten (Beispiel 320 Byte hin und zurück, 500 µs Verarbeitung)</div>
+    <div class="th"><p><b>Was ist das?</b> Ein Buszyklus besteht aus der Übertragung hin, der Verarbeitung im Gerät und der Übertragung zurück. Nur der Übertragungsanteil wird mit einer höheren Bitrate kürzer.</p>
+<div class="fm">T<sub>Zyklus</sub> = (Bytes hin + Bytes zurück) · 8 / Bitrate + Verarbeitungszeit</div>
+<p><b>Was lernt man daraus?</b> Von 10 auf 100 Mbit/s bringt viel. Sobald aber die Verarbeitungszeit des Geräts grösser ist als die Übertragungszeit, bringt eine noch höhere Bitrate fast nichts mehr. Dann muss das Protokoll oder die Verarbeitung schneller werden (z. B. PROFINET IRT), nicht die Leitung.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst die Paketgrössen und die Verarbeitungszeit ein. Der Rechner vergleicht den Buszyklus bei 10 Mbit/s, 100 Mbit/s und 1 Gbit/s.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Paket hin [Byte]</label><input id="zy_a" value="320" inputmode="numeric"><label>Paket zurück [Byte]</label><input id="zy_b" value="320" inputmode="numeric">
       <label>Verarbeitung [µs]</label><input id="zy_v" value="500" inputmode="numeric"></div>
     <div id="zy_out"></div></div>
 
   <div class="rk" id="rk-lambda"><h3>Frequenz ↔ Wellenlänge</h3><div class="lh"><b>LH 2.3.4</b> λ = c / f, c = 300 000 000 m/s · ab Leitungslänge ≈ λ/7 wird die Busleitung zur Antenne · <b>LH 2.5</b> Frequenzbänder</div>
+    <div class="th"><p><b>Was ist das?</b> Jedes elektrische Signal breitet sich als Welle aus. Die Wellenlänge λ ist die Strecke, die die Welle während einer Schwingung zurücklegt. Je höher die Frequenz, desto kürzer die Welle.</p>
+<div class="fm">λ = c / f &nbsp;·&nbsp; c = 300 000 000 m/s (Lichtgeschwindigkeit)</div>
+<p><b>Wozu braucht man das?</b> Ist eine Leitung länger als etwa λ/7, wirkt sie als Antenne: Sie strahlt Störungen ab und fängt welche ein. Darum braucht es bei hohen Frequenzen abgeschirmte, verdrillte Kabel. Bei Funk bestimmt die Wellenlänge die Antennengrösse und wie gut das Signal Hindernisse durchdringt (2,4 GHz ≈ 12,5 cm, 5 GHz ≈ 6 cm).</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst eine Frequenz ein. Der Rechner zeigt die Wellenlänge, die kritische Leitungslänge λ/7 und das Frequenzband mit typischen Anwendungen.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Frequenz</label><input id="wl_f" value="100" inputmode="decimal"><label>Einheit</label><select id="wl_u"><option value="1e3">kHz</option><option value="1e6" selected>MHz</option><option value="1e9">GHz</option></select></div>
     <div id="wl_out"></div></div>
 
   <div class="rk" id="rk-dz"><h3>PROFIdrive: Drehzahl ↔ Sollwert</h3><div class="lh"><b>LH 8.5.1/8.5.2</b> Integer −32768…32767 = −200…+200 %, 16384 (16#4000) = 100 %, Vorzeichen = Drehrichtung</div>
+    <div class="th"><p><b>Was ist das?</b> Bei PROFIdrive schickt die Steuerung dem Antrieb die Solldrehzahl nicht in 1/min, sondern als normierte 16-Bit-Zahl. Die Normierung ist herstellerunabhängig gleich.</p>
+<div class="fm">16#4000 = 16384 = 100 % der Bezugsdrehzahl &nbsp;·&nbsp; Wert = Prozent · 163.84 &nbsp;·&nbsp; Bereich −32768 … +32767 = −200 % … +200 %</div>
+<p><b>Vorzeichen = Drehrichtung:</b> positive Werte bedeuten Rechtslauf, negative Linkslauf. Der Istwert kommt in derselben Normierung zurück. Die Bezugsdrehzahl (100 %) ist im Antrieb parametriert.</p>
+<p><b>Beispiel:</b> 50 % → 8192 = 16#2000. Bei einer Bezugsdrehzahl von 3000 1/min sind das 1500 1/min.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst entweder die Drehzahl in Prozent oder den Zahlenwert ein. Der Rechner rechnet in die andere Richtung um, zeigt Hex-Wert und Drehrichtung und, wenn du die Bezugsdrehzahl angibst, die Drehzahl in 1/min.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>Drehzahl [%]</label><input id="dz_p" value="50" inputmode="decimal"><label>oder Wert</label><input id="dz_i" placeholder="8192 oder 16#2000">
       <label>n<sub>max</sub> [1/min] (optional)</label><input id="dz_n" value="3000" inputmode="numeric"></div>
     <div id="dz_out"></div></div>
 
   <div class="rk" id="rk-stw"><h3>PROFIdrive: Steuerwort STW1</h3><div class="lh"><b>LH 8.5.1</b> Belegung des Steuerworts, auscodierte Steuerbefehle (Bits 0–10 genormt, 11–15 herstellerspezifisch)</div>
+    <div class="th"><p><b>Was ist das?</b> Das Steuerwort STW1 ist ein 16-Bit-Wort, das die Steuerung zyklisch an den Antrieb sendet. Jedes Bit ist ein Befehl. Der Antrieb läuft nur, wenn alle nötigen Freigabe-Bits gesetzt sind.</p>
+<div class="fm">Bit 0 EIN/AUS1 · Bit 1 AUS2 · Bit 2 AUS3 · Bit 3 Betrieb freigeben · Bit 4–6 Hochlaufgeber und Sollwert · Bit 7 Quittieren · Bit 10 Führung durch die Steuerung</div>
+<p><b>Die drei Arten zu stoppen:</b> AUS1 (Bit 0 = 0) bremst an der Rampe. AUS2 (Bit 1 = 0) sperrt die Impulse, der Motor trudelt aus. AUS3 (Bit 2 = 0) ist der Schnellhalt mit maximaler Verzögerung. Die Bits 1 und 2 sind «0-aktiv»: Im Normalbetrieb stehen sie auf 1.</p>
+<p><b>Typische Werte:</b> 16#047E (1150) = einschaltbereit, 16#047F (1151) = Ein, 16#047D (1149) = Austrudeln, 16#047B (1147) = Schnellhalt, 16#04FE (1278) = Störung quittieren. Nach AUS2 oder AUS3 muss zuerst wieder 16#047E gesendet werden (Einschaltsperre aufheben).</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du klickst einen Befehl an oder setzt einzelne Bits. Der Rechner zeigt das Steuerwort in Hex, Dezimal und Binär und sagt, welcher Befehl damit ausgelöst wird.</div>
+    <div class="rh">Rechner</div>
     <div class="btnrow" id="stw_btn"></div><div class="bits" id="stw_bits"></div><div id="stw_out"></div></div>
 
   <div class="rk" id="rk-zsw"><h3>PROFIdrive: Zustandswort ZSW1 auswerten</h3><div class="lh"><b>LH 8.5.2/8.5.3</b> Bedeutung der Bits, Zustandsmaschine (Bit 4 und 5 invertiert)</div>
+    <div class="th"><p><b>Was ist das?</b> Das Zustandswort ZSW1 ist die Antwort des Antriebs an die Steuerung. Es zeigt, in welchem Zustand der Antrieb gerade ist. Die Steuerung muss diese Bits abwarten, bevor sie den nächsten Befehl sendet (Zustandsmaschine).</p>
+<div class="fm">Bit 0 Einschaltbereit · Bit 1 Betriebsbereit · Bit 2 Betrieb freigegeben · Bit 3 Störung · Bit 4 kein AUS2 · Bit 5 kein AUS3 · Bit 6 Einschaltsperre · Bit 7 Warnung</div>
+<p><b>Achtung, invertierte Bits:</b> Bit 4 und Bit 5 sind 1, wenn <i>kein</i> Austrudeln bzw. <i>kein</i> Schnellhalt aktiv ist. Eine 0 bedeutet also «aktiv».</p>
+<p><b>Normaler Ablauf beim Einschalten:</b> Einschaltsperre → Einschaltbereit (nach 16#047E) → Betriebsbereit → Betrieb freigegeben (nach 16#047F), der Motor dreht.</p></div>
+    <div class="use"><b>Was macht der Rechner?</b> Du gibst das Zustandswort als Hex- oder Dezimalzahl ein. Der Rechner erklärt jedes Bit und nennt den Zustand des Antriebs.</div>
+    <div class="rh">Rechner</div>
     <div class="in"><label>ZSW1</label><input id="zsw_a" value="16#0237" placeholder="Hex oder Dezimal"></div>
     <div id="zsw_out"></div></div>
 
   </div>
+  </div>
+ </div>
 </section>
 <script>
 (function(){
@@ -118,7 +197,7 @@ const app=$('app');
 function tab(calc){app.classList.toggle('calc',calc);$('tabN').classList.toggle('on',!calc);$('tabR').classList.toggle('on',calc);try{localStorage.setItem('tks_tab',calc?'R':'N')}catch(e){}}
 $('tabN').onclick=()=>tab(false);$('tabR').onclick=()=>tab(true);
 try{if(localStorage.getItem('tks_tab')==='R')tab(true)}catch(e){}
-document.querySelectorAll('#rechner .rk').forEach(c=>{const a=document.createElement('a');a.textContent=c.querySelector('h3').textContent;a.onclick=()=>c.scrollIntoView({behavior:'smooth',block:'start'});$('rknav').appendChild(a)});
+document.querySelectorAll('#rechner .rk').forEach((c,i)=>{const a=document.createElement('a');a.textContent=(i+1)+' · '+c.querySelector('h3').textContent;a.onclick=()=>c.scrollIntoView({behavior:'smooth',block:'start'});$('rknav').appendChild(a)});
 /* ---------- IPv4 */
 function parseIP(s){s=String(s).trim();const m=s.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;const o=m.slice(1).map(Number);if(o.some(x=>x>255))return null;return((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3]}
 const ipStr=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');

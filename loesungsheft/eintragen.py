@@ -272,6 +272,13 @@ WFSPEC = {
     ('B) Beschreiben', 'Lösung (ergänzt): ' + [x for t, x, s in B['WH53-56']['4'] if t == ERG][0].split(' B) ')[1]),
     ('5. Wie kann', w('WH53-56', '5')), ('6. Was ist', w('WH53-56', '6'))],
 }
+def _t(k, n): return [x for t, x, s in B[k][n] if t == ERG][0]
+WFSPEC['WH_L61_Wiederholungsfragen_L57-60a.pdf'] = [('=TCP', 'Transmission Control Protocol'), ('=IP', 'Internet Protocol'), ('=OPC', 'Open Platform Communications (früher: OLE for Process Control)'), ('=IRT', 'Isochronous Real-Time'), ('=MAC', 'Media Access Control'), ('=DHCP', 'Dynamic Host Configuration Protocol'), ('=CSMA/CD', 'Carrier Sense Multiple Access with Collision Detection'), ('=UDP', 'User Datagram Protocol'), ('=SMF', 'Single Mode Fiber (Monomodefaser)'), ('=HTTP', 'Hypertext Transfer Protocol'), ('=FTP', 'File Transfer Protocol'), ('=TTL', 'Time To Live (Lebenszeit eines IP-Pakets)'), ('=LAN', 'Local Area Network'), ('=OPC UA', 'OPC Unified Architecture'), ('=TSN', 'Time-Sensitive Networking (Echtzeit-Ethernet nach IEEE 802.1, nicht im LH)'),
+    ('2. A) Was sind', 'Lösung (ergänzt, LH 12.3.4, S. 245–246): ' + _t('WH57-60', '2').split(' B) ')[0][3:]),
+    ('B) Nenne', 'Lösung (ergänzt): ' + _t('WH57-60', '2').split(' B) ')[1]),
+    ('3. Erkläre', w('WH57-60', '3')),
+    ('4. A) Erkläre', 'Lösung (ergänzt, LH 13.1, S. 254–256): ' + _t('WH57-60', '4').split(' B) ')[0][3:]),
+    ('B) Was bedeutet', 'Lösung (ergänzt, LH S. 256): ' + _t('WH57-60', '4').split(' B) ')[1])]
 WFSPEC['WH_L13_Wiederholungsfragen_L09-12a.pdf'] = WFSPEC['WH_L13_Wiederholungsfragen_L09-12.pdf']
 
 

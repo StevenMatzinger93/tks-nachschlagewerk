@@ -110,9 +110,10 @@ Jede Datei hat ein **Kürzel**, das ihre Kategorie zeigt. Nach dem Kürzel kann 
 | **LZK** Prüfungen | **LZK1** | Prüfung 1: Einführung, OSI, Übertragungstechnik, PROFIdrive, Ethernet, IP (15 Aufgaben, 33 Pkt.) | ✅ Musterlösung |
 | | **LZK2** | Prüfung 2: TCP/IP, Ethernet in der Automation, PROFINET, PROFIdrive, CPU-CPU (16 Aufgaben, 36 Pkt.) | ✅ Musterlösung |
 | | **LZK3** | Prüfung 3 (Vorlage): Leitsysteme, offene TCP, OPC, Web-Technologie, NAT/VPN (13 Aufgaben, 27 Pkt.) | ✅ Musterlösung |
-| **WH** Wiederholungsfragen | **WH1-4 … WH53-56** | Wiederholungsfragen L05 – L57 | ✅ im Feld unter jeder Frage |
+| **WH** Wiederholungsfragen | **WH1-4 … WH57-60** | Wiederholungsfragen L05 – L61 | ✅ im Feld unter jeder Frage |
 | **AU** Aufgabenblätter | **AU-L10, AU-L16** | ST-Programmierung (Flanken, CASE, FB, Loop, Taskzeit, Lauflicht) | ✅ Hinweis bei jeder Aufgabe + Lösungsseiten mit Code |
 | | **AU-L18, AU-L33** | MAC/IP/Subnetz und PROFIdrive-Applikationsklassen | ✅ direkt auf dem Blatt |
+| | **AU-L61, AU-L66, AU-L67** | VPN einrichten, FTP/HTML, OPC-UA-Client mit Node-RED | Schritt-für-Schritt-Anleitungen (keine Fragen zum Lösen) |
 | **UL** Unterlagen | **UL-WS** | Netzwerkanalyse mit Wireshark (Kap. 5.7) inkl. Lernaufgabe | ✅ Lösungsseite am Schluss |
 | **CODE** Programmcode | **CODE-L42** | openTCPcom (Lösung zur praktischen Aufgabe 10.4) | – |
 
@@ -142,7 +143,7 @@ Kapitel 13 (MQTT) und 14 (Web-Technologie) haben im Lehrheft keine Lernfragen, n
 
 ## 🧮 Rechner
 
-Oben im Reiter **«🧮 Rechner»** sind die Rechnungen aus dem Lehrheft fertig vorbereitet. Ergebnisse erscheinen beim Tippen, mit Rechenweg und Verweis auf den Lehrheft-Abschnitt.
+Oben im Reiter **«🧮 Rechner»** sind die Rechnungen aus dem Lehrheft fertig vorbereitet. Die Rechner stehen gross untereinander, links ist eine Sprungliste. Jeder Rechner erklärt zuerst kurz die Theorie (was ist das, Formel, wozu, Beispiel) und sagt, was er rechnet. Ergebnisse erscheinen beim Tippen, mit Rechenweg und Verweis auf den Lehrheft-Abschnitt.
 
 ![Rechner](docs/screenshot_rechner.jpg)
 

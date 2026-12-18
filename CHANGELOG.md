@@ -1,5 +1,14 @@
 # Änderungen
 
+## 1.6.0 – 18.12.2026
+
+Neue Blätter L61–L67, Rechner mit Erklärung.
+
+- Neu: **WH57-60** Wiederholungsfragen Lektion 57–60 (L61) mit Lösungen direkt bei jeder Frage: 15 Abkürzungen, OPC-UA-Services, Pub/Sub bei OPC UA und MQTT, MQTT mit Broker, Topic, Payload und QoS; auch im Lösungsheft
+- Neu: **AU-L61** Aufgaben VPN, **AU-L66** Aufgaben FTP/HTML, **AU-L67** Aufgabe OPC-UA-Client mit Node-RED (12 Seiten Anleitung, nach Abschnitten gegliedert, Screenshots durchsuchbar)
+- Reiter **Rechner** neu aufgebaut: alle Rechner gross untereinander statt in Kacheln, mit Sprungliste links. Jeder Rechner erklärt zuerst kurz die Theorie (was ist das, Formel, wozu, Beispiel) und was er rechnet
+- Zugangspasswörter (VPN, FTP) sind in den Aufgabenblättern und im Lehrheft (14.3) unkenntlich gemacht
+
 ## 1.5.1 – 17.12.2026
 
 Korrektur: Die exe zeigt jetzt wirklich den neuen Inhalt.

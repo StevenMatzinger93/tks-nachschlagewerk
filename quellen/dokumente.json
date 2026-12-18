@@ -146,6 +146,13 @@
       "kategorie": "WH"
     },
     {
+      "datei": "WH_L61_Wiederholungsfragen_L57-60a.pdf",
+      "name": "Wiederholungsfragen Lektion 57–60, nur Fragen (L61) · mit Lösungen",
+      "kuerzel": "WH57-60",
+      "art": "wf",
+      "kategorie": "WH"
+    },
+    {
       "datei": "AU_L10_Aufgaben.pdf",
       "name": "Aufgaben L10 – Flanken, CASE, FB (ST) · mit Lösungen",
       "kuerzel": "AU-L10",
@@ -171,6 +178,30 @@
       "name": "Aufgaben L33 – PROFIdrive Applikationsklassen · mit Lösungen",
       "kuerzel": "AU-L33",
       "art": "auf",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L61_Aufgaben_VPN.pdf",
+      "name": "Aufgaben L61 – VPN einrichten, Verbindung zur Steuerung",
+      "kuerzel": "AU-L61",
+      "art": "auf",
+      "kapitel": "14",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L66_Aufgaben_FTP_HTML.pdf",
+      "name": "Aufgaben L66 – FTP-Verbindung, HTML-Seite erstellen",
+      "kuerzel": "AU-L66",
+      "art": "auf",
+      "kapitel": "14",
+      "kategorie": "AU"
+    },
+    {
+      "datei": "AU_L67_Aufgabe_OPC_Client_Node_RED.pdf",
+      "name": "Aufgabe L67 – eigener OPC-UA-Client mit Node-RED (Anleitung)",
+      "kuerzel": "AU-L67",
+      "art": "ws",
+      "kapitel": "12",
       "kategorie": "AU"
     },
     {
